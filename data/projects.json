@@ -1,0 +1,260 @@
+{
+  "site": {
+    "name": "Sarthak Narang",
+    "url": "https://sarthaknarang123.github.io",
+    "tagline": "Freshman at the University of Washington, intending to study ECE and Applied Math.",
+    "description": "Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests and measured results.",
+    "about": [
+      "I study at the University of Washington, where I intend to major in Electrical & Computer Engineering, possibly alongside Applied Math. I'm interested in machine learning, software engineering and quantitative finance.",
+      "I learn by building things from first principles and then measuring whether they work. Each project below is a public repo with tests, a script behind every number, and an honest list of limitations. Technical reports and one-pagers are being written now."
+    ],
+    "links": [
+      {"label": "GitHub", "url": "https://github.com/SarthakNarang123"},
+      {"label": "LinkedIn", "url": "https://www.linkedin.com/in/sar-narang/"},
+      {"label": "Email", "url": "TODO_EMAIL", "kind": "email"},
+      {"label": "Résumé", "url": "TODO", "note": "TODO: add resume.pdf at the site root and set this to \"resume.pdf\""}
+    ]
+  },
+
+  "projects": [
+    {
+      "slug": "volsurface",
+      "title": "volsurface",
+      "subtitle": "Options pricing and volatility-surface engine",
+      "tier": "flagship",
+      "domain": "Quant",
+      "status": "phase-1",
+      "year": "2026",
+      "summary": "A from-scratch Python library that prices equity options five independent ways, checks them against each other, and fits SVI and Heston implied-volatility surfaces to a real SPY option chain.",
+      "tech": ["Python", "NumPy", "SciPy", "pytest", "yfinance"],
+      "highlight": {"value": "0.23 vol pts", "label": "SVI fit error on 3,103 real SPY quotes"},
+      "problem": [
+        "Option prices are quoted in implied volatility, and the surface of implied vols across strike and expiry is what traders and risk systems actually work with. Building one means you need pricers you can trust, an implied-vol solver that never fails silently, and a fitted surface that has no static arbitrage.",
+        "I wanted to build that whole stack myself, and to prove each piece correct by making independent methods agree rather than by trusting one implementation."
+      ],
+      "approach": [
+        "Black-Scholes with closed-form Greeks, checked against finite differences. A Crank-Nicolson PDE solver in log-price with the strike on a grid node and Rannacher start-up steps; American puts by the Forsyth-Vetzal penalty method. CRR, BBS-Richardson and trinomial trees. Monte Carlo with antithetic and control variates, including an arithmetic Asian with a geometric-Asian control.",
+        "Heston by three routes (Lewis integral, Carr-Madan FFT, full-truncation Euler MC), using the Albrecher et al. characteristic function to avoid the complex-log branch cut.",
+        "On real data: a timestamped SPY chain, forwards from put-call parity with the discount factor anchored to the 13-week T-bill, raw-SVI fits per expiry with Gatheral's butterfly test, and a joint Heston calibration on vega-weighted residuals."
+      ],
+      "pipeline": [
+        {"label": "SPY chain", "detail": "yfinance snapshot"},
+        {"label": "Forwards", "detail": "put-call parity, ^IRX discount"},
+        {"label": "Implied vol", "detail": "bracketed Newton + Brent"},
+        {"label": "Surface fit", "detail": "SVI per slice, Heston joint"},
+        {"label": "Arbitrage checks", "detail": "butterfly, calendar, convexity"}
+      ],
+      "diagram": "TODO",
+      "results_note": "Synthetic = parameters I chose (S=K=100, T=1y, r=5%, q=2%, σ=20%). Real = SPY chain at the 2026-11-27 close. Every number comes from a script in experiments/ and a file in results/.",
+      "results": [
+        {"what": "Crank-Nicolson PDE, European put: convergence slope", "value": "−2.01", "data": "synthetic", "source": "results/numerics_summary.json"},
+        {"what": "CN + penalty, American put: slope", "value": "−1.90", "data": "synthetic", "source": "results/numerics_summary.json"},
+        {"what": "CRR binomial / trinomial: slope", "value": "−0.99 / −1.00", "data": "synthetic", "source": "results/numerics_summary.json"},
+        {"what": "Plain MC RMSE over 30 seeds: slope (theory −0.5)", "value": "−0.53", "data": "synthetic", "source": "results/numerics_summary.json"},
+        {"what": "BS Greeks vs central finite differences: max rel. error", "value": "5.4e-5", "data": "synthetic", "source": "results/greeks_check.csv"},
+        {"what": "MC variance reduction, European call (antithetic / control / both)", "value": "1.8× / 5.9× / 23.5×", "data": "synthetic", "source": "results/variance_reduction.csv"},
+        {"what": "MC variance reduction, Asian call with geometric control", "value": "1382×", "data": "synthetic", "source": "results/variance_reduction.csv"},
+        {"what": "Heston: Carr-Madan FFT vs Lewis integral, 7 strikes", "value": "max |Δ| = 1.1e-3", "data": "synthetic", "source": "results/heston_crosscheck.csv"},
+        {"what": "SVI per-slice fit, 27 expiries, 3,103 OTM quotes: IV RMSE", "value": "0.23 vol pts", "data": "real", "source": "results/heston_calibration.json"},
+        {"what": "Heston (one parameter set), same chain: IV RMSE", "value": "0.60 vol pts", "data": "real", "source": "results/heston_calibration.json"}
+      ],
+      "figures": [
+        {"src": "../volsurface/results/figures/surface_3d.png", "alt": "3D implied-volatility surface of SPY options across log-moneyness and maturity", "caption": "SPY implied-vol surface from per-expiry SVI fits (real data, 2026-11-27 close)."},
+        {"src": "../volsurface/results/figures/convergence.png", "alt": "Log-log plot of pricing error versus grid size for PDE, tree and Monte Carlo pricers", "caption": "Convergence of each pricer on a log-log scale. Crank-Nicolson is second order; trees are first order; Monte Carlo follows N^−1/2."},
+        {"src": "../volsurface/results/figures/smiles.png", "alt": "Implied-volatility smiles for several SPY expiries with SVI and Heston fits overlaid on market quotes", "caption": "Market smiles with SVI and Heston fits. Heston is too flat in the put wing for 1-2 week expiries."},
+        {"src": "../volsurface/results/figures/heston_residuals.png", "alt": "Heatmap of Heston implied-volatility residuals by strike and expiry", "caption": "Heston IV residuals. The largest errors sit at short expiries and in the deep put wing."}
+      ],
+      "learned": [
+        "My first data pipeline regressed C − P on K to get both the discount factor and the forward per expiry. It produced implied rates from −30% to +33% on short expiries. American exercise premia, stale quotes and too few strikes break that regression. Anchoring the discount factor to the T-bill and estimating only the forward fixed it.",
+        "A convergence slope can hide where the benefit really is. With the strike on a grid node, Crank-Nicolson reaches second order on price with or without Rannacher steps; the smoothing matters for Γ, which is the next thing to measure.",
+        "One Heston parameter set fits the whole surface to about 0.6 vol points but cannot produce both the steep short-dated skew and the long-dated skew, and the fit breaks the Feller condition. That is a limit of the model, not of the optimizer."
+      ],
+      "limitations": [
+        "SPY options are American but the IVs come from a European model, which shows up as a jump at k = 0 on long maturities.",
+        "One flat discount rate and dividends absorbed into the forward; one end-of-session snapshot from a half-day session."
+      ],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/volsurface",
+        "report": "TODO",
+        "onepager": "TODO"
+      },
+      "report": {"title": "Pricing and fitting the SPY volatility surface: five pricers, SVI and Heston", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "minigpt",
+      "title": "minigpt",
+      "subtitle": "A small GPT and BPE tokenizer written from basic PyTorch ops",
+      "tier": "flagship",
+      "domain": "ML",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass, a KV cache, and a measured scaling and ablation study at laptop scale.",
+      "tech": ["Python", "PyTorch", "pytest"],
+      "problem": [
+        "Most people use transformers through libraries that hide the parts that matter. I wanted to write every piece myself, check the math against autograd and finite differences, and then run careful small-scale experiments on a CPU instead of one big unmeasured run."
+      ],
+      "approach": [
+        "Byte-level BPE tokenizer with an inverted pair index so each merge rescans only the chunks that contain the pair, tested against a naive trainer. Explicit causal attention with no fused kernels, plus a hand-written attention backward checked against autograd and gradcheck. A preallocated KV cache for generation. Trained on TinyShakespeare and a TinyStories subset."
+      ],
+      "pipeline": [
+        {"label": "Raw text", "detail": "TinyShakespeare, TinyStories"},
+        {"label": "BPE tokenizer", "detail": "byte-level, own trainer"},
+        {"label": "GPT", "detail": "explicit attention, KV cache"},
+        {"label": "Training", "detail": "CPU, small budgets"},
+        {"label": "Experiments", "detail": "scaling, ablations, speed"}
+      ],
+      "diagram": "TODO",
+      "results": [],
+      "figures": [],
+      "learned": [],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/minigpt",
+        "report": "TODO",
+        "onepager": "TODO"
+      },
+      "report": {"title": "minigpt technical report", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "qchem-vqe",
+      "title": "qchem-vqe",
+      "subtitle": "Variational quantum eigensolver for small molecules",
+      "tier": "flagship",
+      "domain": "Quantum",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "A VQE simulator for molecular ground-state energies: fermion-to-qubit encodings (Jordan-Wigner, parity, Bravyi-Kitaev) written as one binary-encoding framework, UCCSD and hardware-efficient ansätze, and a study of shot noise, gate noise and error mitigation.",
+      "tech": ["Python", "NumPy", "SciPy", "PySCF"],
+      "problem": [],
+      "approach": [],
+      "pipeline": [
+        {"label": "Molecule", "detail": "PySCF integrals"},
+        {"label": "Qubit Hamiltonian", "detail": "JW / parity / BK"},
+        {"label": "Ansatz", "detail": "UCCSD, hardware-efficient"},
+        {"label": "Optimizer", "detail": "gradient-free and gradient"},
+        {"label": "Energy", "detail": "vs exact diagonalization"}
+      ],
+      "diagram": "TODO",
+      "results": [],
+      "figures": [],
+      "learned": [],
+      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
+      "report": {"title": "qchem-vqe technical report", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "ecg-arrhythmia",
+      "title": "ecg-arrhythmia",
+      "subtitle": "ECG signal processing and a 1D CNN for heartbeat classification",
+      "tier": "flagship",
+      "domain": "DSP + ML",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "Heartbeat classification on the MIT-BIH Arrhythmia Database: filtering and beat detection, then a 1D convolutional network, evaluated inter-patient (train and test on different people) rather than on a random beat split.",
+      "tech": ["Python", "SciPy", "PyTorch"],
+      "problem": [],
+      "approach": [],
+      "pipeline": [
+        {"label": "Raw ECG", "detail": "MIT-BIH records"},
+        {"label": "Filtering", "detail": "baseline and noise removal"},
+        {"label": "Beat detection", "detail": "R-peak segmentation"},
+        {"label": "1D CNN", "detail": "beat classifier"},
+        {"label": "Evaluation", "detail": "inter-patient split"}
+      ],
+      "diagram": "TODO",
+      "results": [],
+      "figures": [],
+      "learned": [],
+      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
+      "report": {"title": "ecg-arrhythmia technical report", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "alphazero-c4",
+      "title": "alphazero-c4",
+      "subtitle": "AlphaZero-style self-play for Connect Four",
+      "tier": "flagship",
+      "domain": "RL",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "Monte Carlo tree search guided by a policy-value network, trained only by self-play on Connect Four, a game small enough to train on a laptop CPU.",
+      "tech": ["Python", "PyTorch"],
+      "problem": [],
+      "approach": [],
+      "pipeline": [
+        {"label": "Self-play", "detail": "MCTS + network"},
+        {"label": "Replay buffer", "detail": "games and visit counts"},
+        {"label": "Training", "detail": "policy + value loss"},
+        {"label": "Evaluation", "detail": "vs earlier versions and baselines"}
+      ],
+      "diagram": "TODO",
+      "results": [],
+      "figures": [],
+      "learned": [],
+      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
+      "report": {"title": "alphazero-c4 technical report", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "paperscout",
+      "title": "paperscout",
+      "subtitle": "Agentic retrieval-augmented search over arXiv",
+      "tier": "flagship",
+      "domain": "LLM systems",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "An agent that answers research questions by searching and reading arXiv papers, retrieving the relevant passages, and citing them.",
+      "tech": ["Python"],
+      "problem": [],
+      "approach": [],
+      "pipeline": [
+        {"label": "Question", "detail": "user query"},
+        {"label": "Search", "detail": "arXiv"},
+        {"label": "Retrieve", "detail": "chunk and rank passages"},
+        {"label": "Agent", "detail": "read, decide, iterate"},
+        {"label": "Answer", "detail": "with citations"}
+      ],
+      "diagram": "TODO",
+      "results": [],
+      "figures": [],
+      "learned": [],
+      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
+      "report": {"title": "paperscout technical report", "pages": "TODO", "status": "in-progress"}
+    },
+
+    {
+      "slug": "diffusion-mnist",
+      "title": "diffusion-mnist",
+      "subtitle": "A denoising diffusion model trained on MNIST",
+      "tier": "small",
+      "domain": "ML",
+      "status": "planned",
+      "year": "2026",
+      "summary": "A small denoising diffusion model for handwritten digits.",
+      "links": {"repo": "TODO"}
+    },
+    {
+      "slug": "rl-snake",
+      "title": "rl-snake",
+      "subtitle": "Reinforcement learning for Snake in pure NumPy",
+      "tier": "small",
+      "domain": "RL",
+      "status": "planned",
+      "year": "2026",
+      "summary": "A Snake agent trained with reinforcement learning, no deep-learning framework.",
+      "links": {"repo": "TODO"}
+    },
+    {
+      "slug": "intrusion-detector",
+      "title": "intrusion-detector",
+      "subtitle": "Network intrusion detection",
+      "tier": "small",
+      "domain": "Security + ML",
+      "status": "planned",
+      "year": "2026",
+      "summary": "A classifier that flags malicious network traffic.",
+      "links": {"repo": "TODO"}
+    }
+  ]
+}
