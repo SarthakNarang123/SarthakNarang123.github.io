@@ -288,9 +288,9 @@ def build_project(site, p) -> tuple[str, str | None]:
 
     sections: list[tuple[str, str]] = []
     if p.get("problem"):
-        sections.append(("Problem", "".join(f"<p>{md(x)}</p>" for x in p["problem"])))
+        sections.append(("Problem", '<div class="prose">' + "".join(f"<p>{md(x)}</p>" for x in p["problem"]) + "</div>"))
     if p.get("approach"):
-        sections.append(("Approach", "".join(f"<p>{md(x)}</p>" for x in p["approach"])))
+        sections.append(("Approach", '<div class="prose">' + "".join(f"<p>{md(x)}</p>" for x in p["approach"]) + "</div>"))
 
     pipe = p.get("pipeline") or []
     diag = p.get("diagram")
@@ -310,13 +310,13 @@ def build_project(site, p) -> tuple[str, str | None]:
     results = p.get("results") or []
     if results:
         rows = "".join(
-            f'<tr><td>{md(r["what"])}</td><td class="v">{esc(r["value"])}</td>'
-            f'<td><span class="tag {esc(r["data"])}">{esc(r["data"])}</span></td><td class="src">{esc(r["source"])}</td></tr>'
+            f'<tr><td>{md(r["what"])}<span class="src">{esc(r["source"])}</span></td><td class="v">{esc(r["value"])}</td>'
+            f'<td><span class="tag {esc(r["data"])}">{esc(r["data"])}</span></td></tr>'
             for r in results)
         note = f'<p class="table-note">{md(p["results_note"])}</p>' if p.get("results_note") else ""
-        sections.append(("Key results", f'<div class="wide"><div class="table-wrap"><table>'
-                         f'<thead><tr><th scope="col">Measurement</th><th scope="col">Result</th>'
-                         f'<th scope="col">Data</th><th scope="col">Source file</th></tr></thead>'
+        sections.append(("Key results", f'<div class="wide"><div class="table-wrap"><table class="results">'
+                         f'<thead><tr><th scope="col">Measurement <span class="th-sub">· source file</span></th><th scope="col">Result</th>'
+                         f'<th scope="col">Data</th></tr></thead>'
                          f'<tbody>{rows}</tbody></table></div>{note}</div>'))
     elif not wip:
         note_todo(slug, "results table is empty")
