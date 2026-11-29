@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Sarthak Narang</title>
+<meta name="description" content="Projects by Sarthak Narang across ML, quantitative finance, DSP, quantum simulation and RL.">
+<link rel="canonical" href="https://sarthaknarang123.github.io/projects/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sarthak Narang">
+<meta property="og:title" content="Projects · Sarthak Narang">
+<meta property="og:description" content="Projects by Sarthak Narang across ML, quantitative finance, DSP, quantum simulation and RL.">
+<meta property="og:url" content="https://sarthaknarang123.github.io/projects/">
+<meta property="og:image" content="https://sarthaknarang123.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects · Sarthak Narang">
+<meta name="twitter:description" content="Projects by Sarthak Narang across ML, quantitative finance, DSP, quantum simulation and RL.">
+<meta name="twitter:image" content="https://sarthaknarang123.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="home" href="../">Sarthak Narang</a><nav aria-label="Site"><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Writing</a></nav>
+<button class="theme-btn" type="button" aria-label="Change color theme"></button>
+</header>
+<main id="main" class="wrap">
+<section class="phead">
+<h1 style="font-family:var(--font-sans)">Projects</h1>
+<p class="lede">Six flagship projects, each a public repo with tests, a script behind every number, and a technical report. Smaller projects are below.</p>
+</section>
+<section aria-label="Flagship projects">
+<ul class="plist"><li class="prow">
+<div class="meta"><span>Quant</span><span>2026</span><span class="status phase-1">core complete</span></div>
+<div class="body">
+<h3><a href="../projects/volsurface/">volsurface</a><span class="sub">Options pricing and volatility-surface engine</span></h3>
+<p class="sum">A from-scratch Python library that prices equity options five independent ways, checks them against each other, and fits SVI and Heston implied-volatility surfaces to a real SPY option chain.</p><p class="metric"><b>0.23 vol pts</b> SVI fit error on 3,103 real SPY quotes</p><ul class="chips" aria-label="Tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pytest</li><li>yfinance</li></ul>
+</div>
+</li><li class="prow">
+<div class="meta"><span>ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="body">
+<h3><a href="../projects/minigpt/">minigpt</a><span class="sub">A small GPT and BPE tokenizer written from basic PyTorch ops</span></h3>
+<p class="sum">A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass, a KV cache, and a measured scaling and ablation study at laptop scale.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li><li>pytest</li></ul>
+</div>
+</li><li class="prow">
+<div class="meta"><span>Quantum</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="body">
+<h3><a href="../projects/qchem-vqe/">qchem-vqe</a><span class="sub">Variational quantum eigensolver for small molecules</span></h3>
+<p class="sum">A VQE simulator for molecular ground-state energies: fermion-to-qubit encodings (Jordan-Wigner, parity, Bravyi-Kitaev) written as one binary-encoding framework, UCCSD and hardware-efficient ansätze, and a study of shot noise, gate noise and error mitigation.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>PySCF</li></ul>
+</div>
+</li><li class="prow">
+<div class="meta"><span>DSP + ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="body">
+<h3><a href="../projects/ecg-arrhythmia/">ecg-arrhythmia</a><span class="sub">ECG signal processing and a 1D CNN for heartbeat classification</span></h3>
+<p class="sum">Heartbeat classification on the MIT-BIH Arrhythmia Database: filtering and beat detection, then a 1D convolutional network, evaluated inter-patient (train and test on different people) rather than on a random beat split.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>SciPy</li><li>PyTorch</li></ul>
+</div>
+</li><li class="prow">
+<div class="meta"><span>RL</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="body">
+<h3><a href="../projects/alphazero-c4/">alphazero-c4</a><span class="sub">AlphaZero-style self-play for Connect Four</span></h3>
+<p class="sum">Monte Carlo tree search guided by a policy-value network, trained only by self-play on Connect Four, a game small enough to train on a laptop CPU.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li></ul>
+</div>
+</li><li class="prow">
+<div class="meta"><span>LLM systems</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="body">
+<h3><a href="../projects/paperscout/">paperscout</a><span class="sub">Agentic retrieval-augmented search over arXiv</span></h3>
+<p class="sum">An agent that answers research questions by searching and reading arXiv papers, retrieving the relevant passages, and citing them.</p><ul class="chips" aria-label="Tools"><li>Python</li></ul>
+</div>
+</li></ul>
+</section>
+<section aria-labelledby="smaller">
+<div class="section-head"><h2 id="smaller">Smaller projects</h2></div>
+<ul class="clist"><li><span class="t">diffusion-mnist</span><span class="r"><span class="status planned">planned</span></span><span class="d">A small denoising diffusion model for handwritten digits.</span></li><li><span class="t">rl-snake</span><span class="r"><span class="status planned">planned</span></span><span class="d">A Snake agent trained with reinforcement learning, no deep-learning framework.</span></li><li><span class="t">intrusion-detector</span><span class="r"><span class="status planned">planned</span></span><span class="d">A classifier that flags malicious network traffic.</span></li></ul>
+</section>
+</main>
+<footer>
+<span>© 2026 Sarthak Narang</span>
+<span><a href="https://github.com/SarthakNarang123">GitHub</a> · <a href="../projects/">Projects</a> · <a href="../writing/">Writing</a></span>
+</footer>
+<script src="../assets/js/theme.js" defer></script>
+</body>
+</html>
