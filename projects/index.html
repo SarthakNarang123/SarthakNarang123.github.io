@@ -24,68 +24,80 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-<a class="home" href="../">Sarthak Narang</a><nav aria-label="Site"><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Writing</a></nav>
+<a class="home" href="../">Sarthak Narang</a><nav aria-label="Site"><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Research</a></nav>
 <button class="theme-btn" type="button" aria-label="Change color theme"></button>
 </header>
 <main id="main" class="wrap">
 <section class="phead">
-<h1 style="font-family:var(--font-sans)">Projects</h1>
-<p class="lede">Six flagship projects, each a public repo with tests, a script behind every number, and a technical report. Smaller projects are below.</p>
+<h1 class="plain">Projects</h1>
+<p class="lede">Six flagship projects, each a public repo with tests, a script behind every number, a technical report and a one-page summary. Then a team hackathon project and smaller projects.</p>
 </section>
 <section aria-label="Flagship projects">
 <ul class="plist"><li class="prow">
-<div class="meta"><span>Quant</span><span>2026</span><span class="status phase-1">core complete</span></div>
+<div class="meta"><span>Quant</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
 <h3><a href="../projects/volsurface/">volsurface</a><span class="sub">Options pricing and volatility-surface engine</span></h3>
 <p class="sum">A from-scratch Python library that prices equity options five independent ways, checks them against each other, and fits SVI and Heston implied-volatility surfaces to a real SPY option chain.</p><p class="metric"><b>0.23 vol pts</b> SVI fit error on 3,103 real SPY quotes</p><ul class="chips" aria-label="Tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pytest</li><li>yfinance</li></ul>
 </div>
 </li><li class="prow">
-<div class="meta"><span>ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>ML</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="../projects/minigpt/">minigpt</a><span class="sub">A small GPT and BPE tokenizer written from basic PyTorch ops</span></h3>
-<p class="sum">A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass, a KV cache, and a measured scaling and ablation study at laptop scale.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li><li>pytest</li></ul>
+<h3><a href="../projects/minigpt/">minigpt</a><span class="sub">A from-scratch GPT and a measured CPU-scale study</span></h3>
+<p class="sum">A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass and a KV cache, plus scaling, position-encoding and normalization experiments sized for a laptop CPU.</p><p class="metric"><b>5.5× / 7.1×</b> KV-cache speed-up at 511 tokens, identical output</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li><li>pytest</li></ul>
 </div>
 </li><li class="prow">
-<div class="meta"><span>Quantum</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>Quantum</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="../projects/qchem-vqe/">qchem-vqe</a><span class="sub">Variational quantum eigensolver for small molecules</span></h3>
-<p class="sum">A VQE simulator for molecular ground-state energies: fermion-to-qubit encodings (Jordan-Wigner, parity, Bravyi-Kitaev) written as one binary-encoding framework, UCCSD and hardware-efficient ansätze, and a study of shot noise, gate noise and error mitigation.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>PySCF</li></ul>
+<h3><a href="../projects/qchem-vqe/">qchem-vqe</a><span class="sub">Variational quantum eigensolver for small molecules, built from scratch</span></h3>
+<p class="sum">A VQE stack written from the Pauli algebra up: molecular Hamiltonians, Jordan-Wigner / parity / Bravyi-Kitaev encodings with tapering, UCCSD and hardware-efficient ansätze, shot sampling, a depolarizing noise simulator and zero-noise extrapolation.</p><p class="metric"><b>40.7 → 0.17 mHa</b> energy bias with zero-noise extrapolation (simulated)</p><ul class="chips" aria-label="Tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>PySCF</li><li>OpenFermion (tests)</li></ul>
 </div>
 </li><li class="prow">
-<div class="meta"><span>DSP + ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>DSP + ML</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="../projects/ecg-arrhythmia/">ecg-arrhythmia</a><span class="sub">ECG signal processing and a 1D CNN for heartbeat classification</span></h3>
-<p class="sum">Heartbeat classification on the MIT-BIH Arrhythmia Database: filtering and beat detection, then a 1D convolutional network, evaluated inter-patient (train and test on different people) rather than on a random beat split.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>SciPy</li><li>PyTorch</li></ul>
+<h3><a href="../projects/ecg-arrhythmia/">ecg-arrhythmia</a><span class="sub">Heartbeat classification on MIT-BIH, from filters to unseen patients</span></h3>
+<p class="sum">A filter front end and a Pan-Tompkins QRS detector implemented from the 1985 paper, then beat classification with gradient boosting and a 1D CNN, evaluated on patients the model has never seen.</p><p class="metric"><b>0.948 → 0.514</b> macro-F1, random beat split vs unseen patients</p><ul class="chips" aria-label="Tools"><li>Python</li><li>SciPy</li><li>PyTorch</li><li>scikit-learn</li><li>wfdb</li></ul>
 </div>
 </li><li class="prow">
-<div class="meta"><span>RL</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>RL</span><span>2026</span><span class="status phase-1">phase 1 complete</span></div>
 <div class="body">
-<h3><a href="../projects/alphazero-c4/">alphazero-c4</a><span class="sub">AlphaZero-style self-play for Connect Four</span></h3>
-<p class="sum">Monte Carlo tree search guided by a policy-value network, trained only by self-play on Connect Four, a game small enough to train on a laptop CPU.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li></ul>
+<h3><a href="../projects/alphazero-c4/">alphazero-c4</a><span class="sub">AlphaZero-style self-play for Connect Four, checked against a perfect solver</span></h3>
+<p class="sum">Monte Carlo tree search guided by a ResNet policy-value network, trained only by self-play, and measured against a perfect Connect Four solver I wrote for the purpose.</p><p class="metric"><b>90.7%</b> held-out solver positions played value-preserving</p><ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li><li>Numba</li></ul>
 </div>
 </li><li class="prow">
-<div class="meta"><span>LLM systems</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>LLM systems</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="../projects/paperscout/">paperscout</a><span class="sub">Agentic retrieval-augmented search over arXiv</span></h3>
-<p class="sum">An agent that answers research questions by searching and reading arXiv papers, retrieving the relevant passages, and citing them.</p><ul class="chips" aria-label="Tools"><li>Python</li></ul>
+<h3><a href="../projects/paperscout/">paperscout</a><span class="sub">Measuring retrieval quality in an agentic RAG assistant over arXiv</span></h3>
+<p class="sum">A research assistant that retrieves passages from 200 arXiv papers, answers with citations and checks each citation with an NLI model. The work is mostly measurement: which retrievers, rerankers and chunkers actually help.</p><p class="metric"><b>0.81 vs 0.55</b> recall@5, my BM25 vs the best dense retriever</p><ul class="chips" aria-label="Tools"><li>Python</li><li>FAISS</li><li>sentence-transformers</li><li>FastAPI</li><li>Streamlit</li></ul>
+</div>
+</li></ul>
+</section>
+<section aria-labelledby="earlier">
+<div class="section-head"><h2 id="earlier">Earlier project</h2></div>
+<ul class="plist"><li class="prow">
+<div class="meta"><span>Embedded + ML</span><span>2026</span><span class="status done">complete</span></div>
+<div class="body">
+<h3><a href="../projects/glove/">GLOVE</a><span class="sub">Sign-to-speech sensor glove for ASL (DubHacks 2026, team project)</span></h3>
+<p class="sum">A one-handed glove that recognizes 23 everyday ASL signs from flex sensors and an IMU and speaks them as English sentences, with no camera. It recognizes isolated signs; it does not translate ASL.</p><p class="metric"><b>93%</b> accuracy on an unseen signer, real glove, 23 signs + none</p><ul class="chips" aria-label="Tools"><li>Arduino UNO Q</li><li>ADS1115</li><li>Betaflight/MSP</li><li>Python</li><li>scikit-learn</li><li>FastAPI</li><li>Claude API</li><li>ElevenLabs</li></ul>
 </div>
 </li></ul>
 </section>
 <section aria-labelledby="smaller">
 <div class="section-head"><h2 id="smaller">Smaller projects</h2></div>
-<ul class="clist"><li><span class="t">diffusion-mnist</span><span class="r"><span class="status planned">planned</span></span><span class="d">A small denoising diffusion model for handwritten digits.</span></li><li><span class="t">rl-snake</span><span class="r"><span class="status planned">planned</span></span><span class="d">A Snake agent trained with reinforcement learning, no deep-learning framework.</span></li><li><span class="t">intrusion-detector</span><span class="r"><span class="status planned">planned</span></span><span class="d">A classifier that flags malicious network traffic.</span></li></ul>
+<ul class="clist"><li><span class="t">snake-rl <span class="st">Learning Snake with hand-written backpropagation</span></span><span class="r"><a href="https://github.com/SarthakNarang123/snake-rl">code</a> · <a href="https://github.com/SarthakNarang123/snake-rl/blob/main/report/snake-rl-report.pdf">report</a> · <a href="https://github.com/SarthakNarang123/snake-rl/blob/main/onepager/snake-rl-onepager.pdf">one-pager</a></span><span class="d">DQN and REINFORCE in pure NumPy with my own backprop and Adam, against three hand-written baselines. No learned agent beats the flood-fill heuristic. <span class="hl"><b>72.5 vs 51.0</b> mean score, flood-fill heuristic vs best DQN (10×10, 3 seeds)</span></span></li><li><span class="t">netids <span class="st">Network intrusion detection tested across captures</span></span><span class="r"><a href="https://github.com/SarthakNarang123/netids">code</a> · <a href="https://github.com/SarthakNarang123/netids/blob/main/report/netids-report.pdf">report</a> · <a href="https://github.com/SarthakNarang123/netids/blob/main/onepager/netids-onepager.pdf">one-pager</a></span><span class="d">Trained on the January UNSW-NB15 capture and tested on February. Ranking transfers, but the alert threshold does not. <span class="hl"><b>0.995 / 20.3%</b> PR-AUC, and benign flows flagged at a 1%-FPR threshold</span></span></li><li><span class="t">tinydiffusion <span class="st">A small denoising diffusion model</span></span><span class="r"><span class="status in-progress">in progress</span></span><span class="d">A small denoising diffusion model trained on MNIST digits. Training is still running.</span></li></ul>
 </section>
 </main>
 <footer>
 <span>© 2026 Sarthak Narang</span>
-<span><a href="https://github.com/SarthakNarang123">GitHub</a> · <a href="../projects/">Projects</a> · <a href="../writing/">Writing</a></span>
+<span><a href="https://github.com/SarthakNarang123">GitHub</a> · <a href="../projects/">Projects</a> · <a href="../writing/">Research</a> · <a href="../portfolio.pdf">Portfolio PDF</a></span>
 </footer>
 <script src="../assets/js/theme.js" defer></script>
+
 </body>
 </html>

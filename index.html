@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sarthak Narang</title>
-<meta name="description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests and measured results.">
+<meta name="description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests, measured results and a technical report.">
 <link rel="canonical" href="https://sarthaknarang123.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
@@ -12,94 +12,105 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sarthak Narang">
 <meta property="og:title" content="Sarthak Narang">
-<meta property="og:description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests and measured results.">
+<meta property="og:description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests, measured results and a technical report.">
 <meta property="og:url" content="https://sarthaknarang123.github.io/">
 <meta property="og:image" content="https://sarthaknarang123.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sarthak Narang">
-<meta name="twitter:description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests and measured results.">
+<meta name="twitter:description" content="Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests, measured results and a technical report.">
 <meta name="twitter:image" content="https://sarthaknarang123.github.io/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
 <link rel="stylesheet" href="assets/css/site.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-<nav aria-label="Site"><a href="projects/">Projects</a><a href="writing/">Writing</a></nav>
+<nav aria-label="Site"><a href="projects/">Projects</a><a href="writing/">Research</a></nav>
 <button class="theme-btn" type="button" aria-label="Change color theme"></button>
 </header>
 <main id="main" class="wrap">
 <section class="hero">
 <h1>Sarthak Narang</h1>
 <p class="tagline">Freshman at the University of Washington, intending to study ECE and Applied Math.</p>
-<ul class="links"><li><a href="https://github.com/SarthakNarang123">GitHub</a></li><li><a href="https://www.linkedin.com/in/sar-narang/">LinkedIn</a></li><li>Email <span class="todo" title="Not added yet">TODO_EMAIL</span></li><li>Résumé <span class="todo" title="Not added yet">TODO</span></li></ul>
+<ul class="links"><li><a href="https://github.com/SarthakNarang123">GitHub</a></li><li><a href="https://www.linkedin.com/in/sar-narang/">LinkedIn</a></li><li><a href="portfolio.pdf">Portfolio (PDF)</a></li><li>Email <span class="todo" title="Not added yet">TODO_EMAIL</span></li><li>Résumé <span class="todo" title="Not added yet">TODO</span></li></ul>
 </section>
 
 <section aria-labelledby="about">
 <h2 id="about" class="section-head">About</h2>
-<div class="prose"><p>I study at the University of Washington, where I intend to major in Electrical &amp; Computer Engineering, possibly alongside Applied Math. I&#x27;m interested in machine learning, software engineering and quantitative finance.</p><p>I learn by building things from first principles and then measuring whether they work. Each project below is a public repo with tests, a script behind every number, and an honest list of limitations. Technical reports and one-pagers are being written now.</p></div>
+<div class="prose"><p>I study at the University of Washington, where I intend to major in Electrical &amp; Computer Engineering, possibly alongside Applied Math. I&#x27;m interested in machine learning, software engineering and quantitative finance.</p><p>I learn by building things from first principles and then measuring whether they work. Each project below is a public repo with tests, a script behind every number, a technical report, and an honest list of what didn&#x27;t work.</p></div>
 </section>
 
 <section aria-labelledby="projects">
-<div class="section-head"><h2 id="projects">Projects</h2><a href="projects/">All projects →</a></div>
+<div class="section-head"><h2 id="projects">Projects</h2><a href="projects/">Details →</a></div>
 <ul class="plist"><li class="prow">
-<div class="meta"><span>Quant</span><span>2026</span><span class="status phase-1">core complete</span></div>
+<div class="meta"><span>Quant</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
 <h3><a href="projects/volsurface/">volsurface</a><span class="sub">Options pricing and volatility-surface engine</span></h3>
 <p class="sum">A from-scratch Python library that prices equity options five independent ways, checks them against each other, and fits SVI and Heston implied-volatility surfaces to a real SPY option chain.</p><p class="metric"><b>0.23 vol pts</b> SVI fit error on 3,103 real SPY quotes</p>
 </div>
 </li><li class="prow">
-<div class="meta"><span>ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>ML</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="projects/minigpt/">minigpt</a><span class="sub">A small GPT and BPE tokenizer written from basic PyTorch ops</span></h3>
-<p class="sum">A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass, a KV cache, and a measured scaling and ablation study at laptop scale.</p>
+<h3><a href="projects/minigpt/">minigpt</a><span class="sub">A from-scratch GPT and a measured CPU-scale study</span></h3>
+<p class="sum">A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass and a KV cache, plus scaling, position-encoding and normalization experiments sized for a laptop CPU.</p><p class="metric"><b>5.5× / 7.1×</b> KV-cache speed-up at 511 tokens, identical output</p>
 </div>
 </li><li class="prow">
-<div class="meta"><span>Quantum</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>Quantum</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="projects/qchem-vqe/">qchem-vqe</a><span class="sub">Variational quantum eigensolver for small molecules</span></h3>
-<p class="sum">A VQE simulator for molecular ground-state energies: fermion-to-qubit encodings (Jordan-Wigner, parity, Bravyi-Kitaev) written as one binary-encoding framework, UCCSD and hardware-efficient ansätze, and a study of shot noise, gate noise and error mitigation.</p>
+<h3><a href="projects/qchem-vqe/">qchem-vqe</a><span class="sub">Variational quantum eigensolver for small molecules, built from scratch</span></h3>
+<p class="sum">A VQE stack written from the Pauli algebra up: molecular Hamiltonians, Jordan-Wigner / parity / Bravyi-Kitaev encodings with tapering, UCCSD and hardware-efficient ansätze, shot sampling, a depolarizing noise simulator and zero-noise extrapolation.</p><p class="metric"><b>40.7 → 0.17 mHa</b> energy bias with zero-noise extrapolation (simulated)</p>
 </div>
 </li><li class="prow">
-<div class="meta"><span>DSP + ML</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>DSP + ML</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="projects/ecg-arrhythmia/">ecg-arrhythmia</a><span class="sub">ECG signal processing and a 1D CNN for heartbeat classification</span></h3>
-<p class="sum">Heartbeat classification on the MIT-BIH Arrhythmia Database: filtering and beat detection, then a 1D convolutional network, evaluated inter-patient (train and test on different people) rather than on a random beat split.</p>
+<h3><a href="projects/ecg-arrhythmia/">ecg-arrhythmia</a><span class="sub">Heartbeat classification on MIT-BIH, from filters to unseen patients</span></h3>
+<p class="sum">A filter front end and a Pan-Tompkins QRS detector implemented from the 1985 paper, then beat classification with gradient boosting and a 1D CNN, evaluated on patients the model has never seen.</p><p class="metric"><b>0.948 → 0.514</b> macro-F1, random beat split vs unseen patients</p>
 </div>
 </li><li class="prow">
-<div class="meta"><span>RL</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>RL</span><span>2026</span><span class="status phase-1">phase 1 complete</span></div>
 <div class="body">
-<h3><a href="projects/alphazero-c4/">alphazero-c4</a><span class="sub">AlphaZero-style self-play for Connect Four</span></h3>
-<p class="sum">Monte Carlo tree search guided by a policy-value network, trained only by self-play on Connect Four, a game small enough to train on a laptop CPU.</p>
+<h3><a href="projects/alphazero-c4/">alphazero-c4</a><span class="sub">AlphaZero-style self-play for Connect Four, checked against a perfect solver</span></h3>
+<p class="sum">Monte Carlo tree search guided by a ResNet policy-value network, trained only by self-play, and measured against a perfect Connect Four solver I wrote for the purpose.</p><p class="metric"><b>90.7%</b> held-out solver positions played value-preserving</p>
 </div>
 </li><li class="prow">
-<div class="meta"><span>LLM systems</span><span>2026</span><span class="status in-progress">in progress</span></div>
+<div class="meta"><span>LLM systems</span><span>2026</span><span class="status done">complete</span></div>
 <div class="body">
-<h3><a href="projects/paperscout/">paperscout</a><span class="sub">Agentic retrieval-augmented search over arXiv</span></h3>
-<p class="sum">An agent that answers research questions by searching and reading arXiv papers, retrieving the relevant passages, and citing them.</p>
+<h3><a href="projects/paperscout/">paperscout</a><span class="sub">Measuring retrieval quality in an agentic RAG assistant over arXiv</span></h3>
+<p class="sum">A research assistant that retrieves passages from 200 arXiv papers, answers with citations and checks each citation with an NLI model. The work is mostly measurement: which retrievers, rerankers and chunkers actually help.</p><p class="metric"><b>0.81 vs 0.55</b> recall@5, my BM25 vs the best dense retriever</p>
 </div>
 </li></ul>
 </section>
-
+<section aria-labelledby="earlier">
+<div class="section-head"><h2 id="earlier">Earlier project</h2></div>
+<ul class="plist"><li class="prow">
+<div class="meta"><span>Embedded + ML</span><span>2026</span><span class="status done">complete</span></div>
+<div class="body">
+<h3><a href="projects/glove/">GLOVE</a><span class="sub">Sign-to-speech sensor glove for ASL (DubHacks 2026, team project)</span></h3>
+<p class="sum">A one-handed glove that recognizes 23 everyday ASL signs from flex sensors and an IMU and speaks them as English sentences, with no camera. It recognizes isolated signs; it does not translate ASL.</p><p class="metric"><b>93%</b> accuracy on an unseen signer, real glove, 23 signs + none</p>
+</div>
+</li></ul>
+</section>
 <section aria-labelledby="smaller">
 <div class="section-head"><h2 id="smaller">Smaller projects</h2></div>
-<ul class="clist"><li><span class="t">diffusion-mnist</span><span class="r"><span class="status planned">planned</span></span><span class="d">A small denoising diffusion model for handwritten digits.</span></li><li><span class="t">rl-snake</span><span class="r"><span class="status planned">planned</span></span><span class="d">A Snake agent trained with reinforcement learning, no deep-learning framework.</span></li><li><span class="t">intrusion-detector</span><span class="r"><span class="status planned">planned</span></span><span class="d">A classifier that flags malicious network traffic.</span></li></ul>
+<ul class="clist"><li><span class="t">snake-rl <span class="st">Learning Snake with hand-written backpropagation</span></span><span class="r"><a href="https://github.com/SarthakNarang123/snake-rl">code</a> · <a href="https://github.com/SarthakNarang123/snake-rl/blob/main/report/snake-rl-report.pdf">report</a> · <a href="https://github.com/SarthakNarang123/snake-rl/blob/main/onepager/snake-rl-onepager.pdf">one-pager</a></span><span class="d">DQN and REINFORCE in pure NumPy with my own backprop and Adam, against three hand-written baselines. No learned agent beats the flood-fill heuristic. <span class="hl"><b>72.5 vs 51.0</b> mean score, flood-fill heuristic vs best DQN (10×10, 3 seeds)</span></span></li><li><span class="t">netids <span class="st">Network intrusion detection tested across captures</span></span><span class="r"><a href="https://github.com/SarthakNarang123/netids">code</a> · <a href="https://github.com/SarthakNarang123/netids/blob/main/report/netids-report.pdf">report</a> · <a href="https://github.com/SarthakNarang123/netids/blob/main/onepager/netids-onepager.pdf">one-pager</a></span><span class="d">Trained on the January UNSW-NB15 capture and tested on February. Ranking transfers, but the alert threshold does not. <span class="hl"><b>0.995 / 20.3%</b> PR-AUC, and benign flows flagged at a 1%-FPR threshold</span></span></li><li><span class="t">tinydiffusion <span class="st">A small denoising diffusion model</span></span><span class="r"><span class="status in-progress">in progress</span></span><span class="d">A small denoising diffusion model trained on MNIST digits. Training is still running.</span></li></ul>
 </section>
 
-<section aria-labelledby="writing">
-<div class="section-head"><h2 id="writing">Writing</h2><a href="writing/">All writing →</a></div>
-<ul class="clist"><li><span class="t">Pricing and fitting the SPY volatility surface: five pricers, SVI and Heston</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/volsurface/">volsurface</a></span></li><li><span class="t">minigpt technical report</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/minigpt/">minigpt</a></span></li><li><span class="t">qchem-vqe technical report</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/qchem-vqe/">qchem-vqe</a></span></li><li><span class="t">ecg-arrhythmia technical report</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/ecg-arrhythmia/">ecg-arrhythmia</a></span></li><li><span class="t">alphazero-c4 technical report</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/alphazero-c4/">alphazero-c4</a></span></li><li><span class="t">paperscout technical report</span><span class="r"><span class="status in-progress">in preparation</span></span><span class="d">Technical report · <a href="projects/paperscout/">paperscout</a></span></li></ul>
+<section aria-labelledby="research">
+<div class="section-head"><h2 id="research">Research / technical reports</h2><a href="writing/">All →</a></div>
+<ul class="clist"><li><span class="t">Engineering portfolio</span><span class="r"><a href="portfolio.pdf">PDF</a></span><span class="d">All projects in one document · draft</span></li><li><span class="t">volsurface: An Options Pricing and Volatility-Surface Engine</span><span class="r"><a href="https://github.com/SarthakNarang123/volsurface/blob/main/report/volsurface-report.pdf">PDF</a></span><span class="d">Technical report · <a href="projects/volsurface/">volsurface</a> · 26 pages</span></li><li><span class="t">minigpt: A from-scratch GPT and a measured CPU-scale study</span><span class="r"><a href="https://github.com/SarthakNarang123/minigpt/blob/main/report/minigpt-report.pdf">PDF</a></span><span class="d">Technical report · <a href="projects/minigpt/">minigpt</a> · 27 pages</span></li><li><span class="t">qchem-vqe: A Variational Quantum Eigensolver for Small Molecules, Built from Scratch</span><span class="r"><a href="https://github.com/SarthakNarang123/qchem-vqe/blob/main/report/qchem-vqe-report.pdf">PDF</a></span><span class="d">Technical report · <a href="projects/qchem-vqe/">qchem-vqe</a> · 29 pages</span></li><li><span class="t">ecg-arrhythmia: Heartbeat Classification on MIT-BIH, from Filters to Unseen Patients</span><span class="r"><a href="https://github.com/SarthakNarang123/ecg-arrhythmia/blob/main/report/ecg-arrhythmia-report.pdf">PDF</a></span><span class="d">Technical report · <a href="projects/ecg-arrhythmia/">ecg-arrhythmia</a> · 26 pages</span></li><li><span class="t">alphazero-c4 technical report</span><span class="r"><span class="status in-progress">coming soon</span></span><span class="d">Technical report · <a href="projects/alphazero-c4/">alphazero-c4</a></span></li><li><span class="t">paperscout: Measuring Retrieval Quality in an Agentic RAG Assistant over arXiv Papers</span><span class="r"><a href="https://github.com/SarthakNarang123/paperscout/blob/main/report/paperscout-report.pdf">PDF</a></span><span class="d">Technical report · <a href="projects/paperscout/">paperscout</a> · 27 pages</span></li><li><span class="t">snake-rl: Learning Snake with hand-written backpropagation</span><span class="r"><a href="https://github.com/SarthakNarang123/snake-rl/blob/main/report/snake-rl-report.pdf">PDF</a></span><span class="d">Technical report · snake-rl · 13 pages</span></li><li><span class="t">netids: Network intrusion detection tested across captures</span><span class="r"><a href="https://github.com/SarthakNarang123/netids/blob/main/report/netids-report.pdf">PDF</a></span><span class="d">Technical report · netids · 12 pages</span></li></ul>
 </section>
 </main>
 <footer>
 <span>© 2026 Sarthak Narang</span>
-<span><a href="https://github.com/SarthakNarang123">GitHub</a> · <a href="projects/">Projects</a> · <a href="writing/">Writing</a></span>
+<span><a href="https://github.com/SarthakNarang123">GitHub</a> · <a href="projects/">Projects</a> · <a href="writing/">Research</a> · <a href="portfolio.pdf">Portfolio PDF</a></span>
 </footer>
 <script src="assets/js/theme.js" defer></script>
+
 </body>
 </html>
