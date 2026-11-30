@@ -597,7 +597,7 @@
           "source": "results/phase2/phase2.json"
         },
         {
-          "what": "Supraventricular (S) beat sensitivity on unseen patients, phase 1 → phase 2",
+          "what": "Supraventricular (S) beat sensitivity on unseen patients, baseline GBM → selected GBM (phase 2)",
           "value": "11.5% → 31.7%",
           "data": "real",
           "source": "results/phase2/phase2.json"
