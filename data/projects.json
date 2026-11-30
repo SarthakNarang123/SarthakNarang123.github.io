@@ -3,19 +3,43 @@
     "name": "Sarthak Narang",
     "url": "https://sarthaknarang123.github.io",
     "tagline": "Freshman at the University of Washington, intending to study ECE and Applied Math.",
-    "description": "Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests and measured results.",
+    "description": "Sarthak Narang: projects in machine learning, quantitative finance, signal processing and quantum simulation, each with code, tests, measured results and a technical report.",
     "about": [
       "I study at the University of Washington, where I intend to major in Electrical & Computer Engineering, possibly alongside Applied Math. I'm interested in machine learning, software engineering and quantitative finance.",
-      "I learn by building things from first principles and then measuring whether they work. Each project below is a public repo with tests, a script behind every number, and an honest list of limitations. Technical reports and one-pagers are being written now."
+      "I learn by building things from first principles and then measuring whether they work. Each project below is a public repo with tests, a script behind every number, a technical report, and an honest list of what didn't work."
     ],
     "links": [
-      {"label": "GitHub", "url": "https://github.com/SarthakNarang123"},
-      {"label": "LinkedIn", "url": "https://www.linkedin.com/in/sar-narang/"},
-      {"label": "Email", "url": "TODO_EMAIL", "kind": "email"},
-      {"label": "Résumé", "url": "TODO", "note": "TODO: add resume.pdf at the site root and set this to \"resume.pdf\""}
-    ]
+      {
+        "label": "GitHub",
+        "url": "https://github.com/SarthakNarang123"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sar-narang/"
+      },
+      {
+        "label": "Portfolio (PDF)",
+        "url": "portfolio.pdf"
+      },
+      {
+        "label": "Email",
+        "url": "TODO_EMAIL",
+        "kind": "email"
+      },
+      {
+        "label": "Résumé",
+        "url": "TODO",
+        "note": "TODO: add resume.pdf at the site root and set this to \"resume.pdf\""
+      }
+    ],
+    "portfolio_pdf": "portfolio.pdf",
+    "portfolio_title": "Engineering portfolio",
+    "portfolio_note": "draft"
   },
-
+  "copy": {
+    "../_portfolio/out/Sarthak_Narang_Engineering_Portfolio_DRAFT.pdf": "portfolio.pdf",
+    "../_portfolio/glove/glove-onepager.pdf": "assets/pdf/glove-onepager.pdf"
+  },
   "projects": [
     {
       "slug": "volsurface",
@@ -23,14 +47,23 @@
       "subtitle": "Options pricing and volatility-surface engine",
       "tier": "flagship",
       "domain": "Quant",
-      "status": "phase-1",
+      "status": "done",
       "year": "2026",
       "summary": "A from-scratch Python library that prices equity options five independent ways, checks them against each other, and fits SVI and Heston implied-volatility surfaces to a real SPY option chain.",
-      "tech": ["Python", "NumPy", "SciPy", "pytest", "yfinance"],
-      "highlight": {"value": "0.23 vol pts", "label": "SVI fit error on 3,103 real SPY quotes"},
+      "tech": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "pytest",
+        "yfinance"
+      ],
+      "highlight": {
+        "value": "0.23 vol pts",
+        "label": "SVI fit error on 3,103 real SPY quotes"
+      },
       "problem": [
-        "Option prices are quoted in implied volatility, and the surface of implied vols across strike and expiry is what traders and risk systems actually work with. Building one means you need pricers you can trust, an implied-vol solver that never fails silently, and a fitted surface that has no static arbitrage.",
-        "I wanted to build that whole stack myself, and to prove each piece correct by making independent methods agree rather than by trusting one implementation."
+        "Option prices are quoted in implied volatility, and the surface of implied vols across strike and expiry is what traders and risk systems work with. Building one needs pricers you can trust, an implied-vol solver that never fails silently, and a fitted surface with no static arbitrage.",
+        "I built that whole stack myself and proved each piece correct by making independent methods agree, rather than by trusting one implementation."
       ],
       "approach": [
         "Black-Scholes with closed-form Greeks, checked against finite differences. A Crank-Nicolson PDE solver in log-price with the strike on a grid node and Rannacher start-up steps; American puts by the Forsyth-Vetzal penalty method. CRR, BBS-Richardson and trinomial trees. Monte Carlo with antithetic and control variates, including an arithmetic Asian with a geometric-Asian control.",
@@ -38,223 +71,1076 @@
         "On real data: a timestamped SPY chain, forwards from put-call parity with the discount factor anchored to the 13-week T-bill, raw-SVI fits per expiry with Gatheral's butterfly test, and a joint Heston calibration on vega-weighted residuals."
       ],
       "pipeline": [
-        {"label": "SPY chain", "detail": "yfinance snapshot"},
-        {"label": "Forwards", "detail": "put-call parity, ^IRX discount"},
-        {"label": "Implied vol", "detail": "bracketed Newton + Brent"},
-        {"label": "Surface fit", "detail": "SVI per slice, Heston joint"},
-        {"label": "Arbitrage checks", "detail": "butterfly, calendar, convexity"}
+        {
+          "label": "SPY chain",
+          "detail": "yfinance snapshot"
+        },
+        {
+          "label": "Forwards",
+          "detail": "put-call parity, ^IRX discount"
+        },
+        {
+          "label": "Implied vol",
+          "detail": "bracketed Newton + Brent"
+        },
+        {
+          "label": "Surface fit",
+          "detail": "SVI per slice, Heston joint"
+        },
+        {
+          "label": "Arbitrage checks",
+          "detail": "butterfly, calendar, convexity"
+        }
       ],
-      "diagram": "TODO",
-      "results_note": "Synthetic = parameters I chose (S=K=100, T=1y, r=5%, q=2%, σ=20%). Real = SPY chain at the 2026-11-27 close. Every number comes from a script in experiments/ and a file in results/.",
+      "equations": [
+        {
+          "tex": "\\frac{\\partial V}{\\partial t}+\\tfrac12\\sigma^2\\frac{\\partial^2 V}{\\partial x^2}+\\left(r-q-\\tfrac12\\sigma^2\\right)\\frac{\\partial V}{\\partial x}-rV=0,\\qquad x=\\ln S",
+          "caption": "Black-Scholes PDE in log-price, where it has constant coefficients. Solved by Crank-Nicolson."
+        },
+        {
+          "tex": "w(k)=a+b\\left(\\rho\\,(k-m)+\\sqrt{(k-m)^2+\\sigma^2}\\right)",
+          "caption": "Raw SVI: total implied variance w = σ²T as a function of log-moneyness k, fitted per expiry."
+        },
+        {
+          "tex": "dv_t=\\kappa(\\theta-v_t)\\,dt+\\xi\\sqrt{v_t}\\,dW^v_t,\\qquad d\\langle W^S,W^v\\rangle_t=\\rho\\,dt",
+          "caption": "Heston variance process, calibrated jointly to the whole surface."
+        }
+      ],
+      "results_note": "Synthetic = parameters I chose (S=K=100, T=1y, r=5%, q=2%, σ=20%). Real = SPY chain at the 2026-11-27 close. Brackets are 95% confidence intervals across seeds.",
       "results": [
-        {"what": "Crank-Nicolson PDE, European put: convergence slope", "value": "−2.01", "data": "synthetic", "source": "results/numerics_summary.json"},
-        {"what": "CN + penalty, American put: slope", "value": "−1.90", "data": "synthetic", "source": "results/numerics_summary.json"},
-        {"what": "CRR binomial / trinomial: slope", "value": "−0.99 / −1.00", "data": "synthetic", "source": "results/numerics_summary.json"},
-        {"what": "Plain MC RMSE over 30 seeds: slope (theory −0.5)", "value": "−0.53", "data": "synthetic", "source": "results/numerics_summary.json"},
-        {"what": "BS Greeks vs central finite differences: max rel. error", "value": "5.4e-5", "data": "synthetic", "source": "results/greeks_check.csv"},
-        {"what": "MC variance reduction, European call (antithetic / control / both)", "value": "1.8× / 5.9× / 23.5×", "data": "synthetic", "source": "results/variance_reduction.csv"},
-        {"what": "MC variance reduction, Asian call with geometric control", "value": "1382×", "data": "synthetic", "source": "results/variance_reduction.csv"},
-        {"what": "Heston: Carr-Madan FFT vs Lewis integral, 7 strikes", "value": "max |Δ| = 1.1e-3", "data": "synthetic", "source": "results/heston_crosscheck.csv"},
-        {"what": "SVI per-slice fit, 27 expiries, 3,103 OTM quotes: IV RMSE", "value": "0.23 vol pts", "data": "real", "source": "results/heston_calibration.json"},
-        {"what": "Heston (one parameter set), same chain: IV RMSE", "value": "0.60 vol pts", "data": "real", "source": "results/heston_calibration.json"}
+        {
+          "what": "Crank-Nicolson PDE, European put: convergence slope",
+          "value": "−2.01",
+          "data": "synthetic",
+          "source": "results/numerics_summary.json"
+        },
+        {
+          "what": "CRR binomial / trinomial: slope",
+          "value": "−0.99 / −1.00",
+          "data": "synthetic",
+          "source": "results/numerics_summary.json"
+        },
+        {
+          "what": "Plain MC RMSE slope over 40 seeds (theory −0.5)",
+          "value": "−0.53 [−0.58, −0.48]",
+          "data": "synthetic",
+          "source": "results/mc_convergence_seeds.csv"
+        },
+        {
+          "what": "MC variance reduction, European call, antithetic + control",
+          "value": "23.6× [23.5, 23.8]",
+          "data": "synthetic",
+          "source": "results/vrf_summary.csv"
+        },
+        {
+          "what": "MC variance reduction, Asian call, geometric control",
+          "value": "1,380× [1,360, 1,400]",
+          "data": "synthetic",
+          "source": "results/vrf_summary.csv"
+        },
+        {
+          "what": "Best error within 10 ms: BBS-Richardson / MC AV+CV / CN",
+          "value": "2.0e-5 / 8.6e-3 / 5.5e-2",
+          "data": "synthetic",
+          "source": "results/equal_time.csv"
+        },
+        {
+          "what": "Γ error at N_x = 1600, N_t = 10: CN without / with Rannacher",
+          "value": "11.7 / 9.8e-5",
+          "data": "synthetic",
+          "source": "results/gamma_convergence.csv"
+        },
+        {
+          "what": "Heston: Carr-Madan FFT vs Lewis integral, 7 strikes",
+          "value": "max |Δ| = 1.1e-3",
+          "data": "synthetic",
+          "source": "results/heston_crosscheck.csv"
+        },
+        {
+          "what": "SVI per-slice fit, 27 expiries, 3,103 OTM quotes: IV RMSE",
+          "value": "0.23 vol pts",
+          "data": "real",
+          "source": "results/heston_calibration.json"
+        },
+        {
+          "what": "Heston (one parameter set), same chain: IV RMSE",
+          "value": "0.60 vol pts",
+          "data": "real",
+          "source": "results/heston_calibration.json"
+        }
       ],
       "figures": [
-        {"src": "../volsurface/results/figures/surface_3d.png", "alt": "3D implied-volatility surface of SPY options across log-moneyness and maturity", "caption": "SPY implied-vol surface from per-expiry SVI fits (real data, 2026-11-27 close)."},
-        {"src": "../volsurface/results/figures/convergence.png", "alt": "Log-log plot of pricing error versus grid size for PDE, tree and Monte Carlo pricers", "caption": "Convergence of each pricer on a log-log scale. Crank-Nicolson is second order; trees are first order; Monte Carlo follows N^−1/2."},
-        {"src": "../volsurface/results/figures/smiles.png", "alt": "Implied-volatility smiles for several SPY expiries with SVI and Heston fits overlaid on market quotes", "caption": "Market smiles with SVI and Heston fits. Heston is too flat in the put wing for 1-2 week expiries."},
-        {"src": "../volsurface/results/figures/heston_residuals.png", "alt": "Heatmap of Heston implied-volatility residuals by strike and expiry", "caption": "Heston IV residuals. The largest errors sit at short expiries and in the deep put wing."}
+        {
+          "src": "../volsurface/results/figures/surface_3d.png",
+          "alt": "3D implied-volatility surface of SPY options across log-moneyness and maturity",
+          "caption": "SPY implied-vol surface from per-expiry SVI fits (real data, 2026-11-27 close)."
+        },
+        {
+          "src": "../volsurface/results/figures/convergence.png",
+          "alt": "Log-log plot of pricing error versus grid size for PDE, tree and Monte Carlo pricers",
+          "caption": "Convergence of each pricer. Crank-Nicolson is second order, trees first order, Monte Carlo N^−1/2."
+        },
+        {
+          "src": "../volsurface/results/figures/gamma_rannacher.png",
+          "alt": "Gamma error versus grid size for Crank-Nicolson with and without Rannacher start-up steps",
+          "caption": "Rannacher smoothing barely matters for the price but fixes Γ near the strike."
+        }
       ],
       "learned": [
-        "My first data pipeline regressed C − P on K to get both the discount factor and the forward per expiry. It produced implied rates from −30% to +33% on short expiries. American exercise premia, stale quotes and too few strikes break that regression. Anchoring the discount factor to the T-bill and estimating only the forward fixed it.",
-        "A convergence slope can hide where the benefit really is. With the strike on a grid node, Crank-Nicolson reaches second order on price with or without Rannacher steps; the smoothing matters for Γ, which is the next thing to measure.",
-        "One Heston parameter set fits the whole surface to about 0.6 vol points but cannot produce both the steep short-dated skew and the long-dated skew, and the fit breaks the Feller condition. That is a limit of the model, not of the optimizer."
-      ],
-      "limitations": [
-        "SPY options are American but the IVs come from a European model, which shows up as a jump at k = 0 on long maturities.",
-        "One flat discount rate and dividends absorbed into the forward; one end-of-session snapshot from a half-day session."
+        "My first data pipeline regressed C − P on K to get both the discount factor and the forward. It produced implied rates from −30% to +33% on short expiries. Anchoring the discount factor to the T-bill and estimating only the forward fixed it.",
+        "A convergence slope can hide where a method's benefit is. With the strike on a grid node, Crank-Nicolson is second order on price with or without Rannacher steps; the smoothing matters for Γ.",
+        "One Heston parameter set fits the surface to 0.6 vol points but cannot produce both the steep short-dated skew and the long-dated skew, and it breaks the Feller condition. That is a limit of the model, not the optimizer.",
+        "SPY options are American, so European IVs show a put-call jump at the money on long maturities. My American-aware correction over-corrected at first; the self-consistent version only partly helps."
       ],
       "links": {
         "repo": "https://github.com/SarthakNarang123/volsurface",
-        "report": "TODO",
-        "onepager": "TODO"
+        "report": "https://github.com/SarthakNarang123/volsurface/blob/main/report/volsurface-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/volsurface/blob/main/onepager/volsurface-onepager.pdf"
       },
-      "report": {"title": "Pricing and fitting the SPY volatility surface: five pricers, SVI and Heston", "pages": "TODO", "status": "in-progress"}
+      "onepager_pdf": "../volsurface/onepager/volsurface-onepager.pdf",
+      "report": {
+        "title": "volsurface: An Options Pricing and Volatility-Surface Engine",
+        "pages": "26"
+      }
     },
-
     {
       "slug": "minigpt",
       "title": "minigpt",
-      "subtitle": "A small GPT and BPE tokenizer written from basic PyTorch ops",
+      "subtitle": "A from-scratch GPT and a measured CPU-scale study",
       "tier": "flagship",
       "domain": "ML",
-      "status": "in-progress",
+      "status": "done",
       "year": "2026",
-      "summary": "A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass, a KV cache, and a measured scaling and ablation study at laptop scale.",
-      "tech": ["Python", "PyTorch", "pytest"],
+      "summary": "A GPT-style language model built from basic tensor operations, with my own byte-level BPE tokenizer, a hand-derived attention backward pass and a KV cache, plus scaling, position-encoding and normalization experiments sized for a laptop CPU.",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "pytest"
+      ],
+      "highlight": {
+        "value": "5.5× / 7.1×",
+        "label": "KV-cache speed-up at 511 tokens, identical output"
+      },
       "problem": [
-        "Most people use transformers through libraries that hide the parts that matter. I wanted to write every piece myself, check the math against autograd and finite differences, and then run careful small-scale experiments on a CPU instead of one big unmeasured run."
+        "Most people use transformers through libraries that hide the parts that matter. I wanted to write every piece myself, check the math against autograd and finite differences, and then run small, careful experiments on a CPU instead of one big unmeasured run."
       ],
       "approach": [
-        "Byte-level BPE tokenizer with an inverted pair index so each merge rescans only the chunks that contain the pair, tested against a naive trainer. Explicit causal attention with no fused kernels, plus a hand-written attention backward checked against autograd and gradcheck. A preallocated KV cache for generation. Trained on TinyShakespeare and a TinyStories subset."
+        "A byte-level BPE tokenizer with an inverted pair index, so each merge rescans only the chunks that contain the pair; a test checks it produces exactly the same merges as a naive trainer.",
+        "A GPT with an explicit causal mask, pre- or post-LayerNorm, RoPE / learned / no position encoding, weight tying, top-k / top-p sampling and a preallocated KV cache. The attention backward pass is derived by hand and checked against autograd and gradcheck.",
+        "Experiments on TinyShakespeare and a TinyStories subset: a 5-size scaling sweep at a fixed token budget, position-encoding and head-count ablations over 3 seeds, a post-LN vs pre-LN stability sweep, and KV-cache timing."
       ],
       "pipeline": [
-        {"label": "Raw text", "detail": "TinyShakespeare, TinyStories"},
-        {"label": "BPE tokenizer", "detail": "byte-level, own trainer"},
-        {"label": "GPT", "detail": "explicit attention, KV cache"},
-        {"label": "Training", "detail": "CPU, small budgets"},
-        {"label": "Experiments", "detail": "scaling, ablations, speed"}
+        {
+          "label": "Raw text",
+          "detail": "TinyShakespeare, TinyStories"
+        },
+        {
+          "label": "BPE tokenizer",
+          "detail": "byte-level, own trainer"
+        },
+        {
+          "label": "GPT",
+          "detail": "explicit attention, RoPE, KV cache"
+        },
+        {
+          "label": "Training",
+          "detail": "CPU, small budgets, 3 seeds"
+        },
+        {
+          "label": "Experiments",
+          "detail": "scaling, ablations, LN, speed"
+        }
       ],
-      "diagram": "TODO",
-      "results": [],
-      "figures": [],
-      "learned": [],
+      "equations": [
+        {
+          "tex": "\\mathrm{Attn}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d}}+M\\right)V",
+          "caption": "Causal self-attention; M is −∞ above the diagonal."
+        },
+        {
+          "tex": "\\frac{\\partial L}{\\partial S}=P\\odot\\left(\\frac{\\partial L}{\\partial P}-\\mathrm{rowsum}\\!\\left(\\frac{\\partial L}{\\partial P}\\odot P\\right)\\right),\\qquad P=\\mathrm{softmax}(S)",
+          "caption": "Softmax backward used in the hand-written attention gradient."
+        },
+        {
+          "tex": "L(N)\\approx A\\,N^{-\\alpha}",
+          "caption": "Power-law fit of validation loss against non-embedding parameters N."
+        }
+      ],
+      "results_note": "Measured on real text (TinyStories for scaling, TinyShakespeare for ablations). Losses are validation cross-entropy in nats; ± is the standard deviation over 3 seeds.",
+      "results": [
+        {
+          "what": "Scaling: val loss over 5 model sizes, fixed 3.1M tokens",
+          "value": "3.406 → 2.720",
+          "data": "measured",
+          "source": "results/scaling.csv"
+        },
+        {
+          "what": "Fitted scaling exponent α (5 points, so uncertain)",
+          "value": "0.059",
+          "data": "measured",
+          "source": "results/scaling.csv"
+        },
+        {
+          "what": "Position encoding: RoPE / learned / none",
+          "value": "3.548 ± 0.016 / 3.800 ± 0.019 / 3.897 ± 0.011",
+          "data": "measured",
+          "source": "results/ablations.csv"
+        },
+        {
+          "what": "Heads 1-8",
+          "value": "within noise",
+          "data": "measured",
+          "source": "results/ablations.csv"
+        },
+        {
+          "what": "Runs stalled on the unigram plateau: post-LN / pre-LN",
+          "value": "2 of 12 / 0 of 6",
+          "data": "measured",
+          "source": "results/ln_sweep.csv"
+        },
+        {
+          "what": "Post-LN with warmup 300 vs pre-LN",
+          "value": "3.540 vs 3.538",
+          "data": "measured",
+          "source": "results/ln_sweep.csv"
+        },
+        {
+          "what": "KV cache speed-up at 511 tokens (identical output)",
+          "value": "5.5× / 7.1×",
+          "data": "measured",
+          "source": "results/kvcache.json"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../minigpt/results/figures/scaling.png",
+          "alt": "Validation loss against non-embedding parameter count on log axes with a power-law fit",
+          "caption": "Scaling sweep on TinyStories at a fixed token budget."
+        },
+        {
+          "src": "../minigpt/results/figures/postln_failure.png",
+          "alt": "Training curves where two post-LN runs stay flat on the unigram plateau",
+          "caption": "Two post-LN runs stall at the unigram loss with a short warmup; pre-LN never does."
+        },
+        {
+          "src": "../minigpt/results/figures/kvcache.png",
+          "alt": "Generation time per token with and without a KV cache as the sequence grows",
+          "caption": "With the cache, cost per token stays flat instead of growing with length."
+        }
+      ],
+      "learned": [
+        "Post-LN failures are real but conditional: both stalled runs had lr 3e-3 with warmup 50, and a longer warmup (300) closes the gap with pre-LN completely.",
+        "RoPE beat learned positions by about a quarter of a nat at this scale, a much larger effect than the number of heads, which was within seed noise.",
+        "A scaling exponent from 5 points at one token budget is fragile. I report α but flag it, and the next step is a token-budget axis.",
+        "Small bugs hide in shapes: `view` failed on non-contiguous slices, and a tokenizer test assumed the vocab always reaches its target size."
+      ],
       "links": {
         "repo": "https://github.com/SarthakNarang123/minigpt",
-        "report": "TODO",
-        "onepager": "TODO"
+        "report": "https://github.com/SarthakNarang123/minigpt/blob/main/report/minigpt-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/minigpt/blob/main/onepager/minigpt-onepager.pdf"
       },
-      "report": {"title": "minigpt technical report", "pages": "TODO", "status": "in-progress"}
+      "onepager_pdf": "../minigpt/onepager/minigpt-onepager.pdf",
+      "report": {
+        "title": "minigpt: A from-scratch GPT and a measured CPU-scale study",
+        "pages": "27"
+      }
     },
-
     {
       "slug": "qchem-vqe",
       "title": "qchem-vqe",
-      "subtitle": "Variational quantum eigensolver for small molecules",
+      "subtitle": "Variational quantum eigensolver for small molecules, built from scratch",
       "tier": "flagship",
       "domain": "Quantum",
-      "status": "in-progress",
+      "status": "done",
       "year": "2026",
-      "summary": "A VQE simulator for molecular ground-state energies: fermion-to-qubit encodings (Jordan-Wigner, parity, Bravyi-Kitaev) written as one binary-encoding framework, UCCSD and hardware-efficient ansätze, and a study of shot noise, gate noise and error mitigation.",
-      "tech": ["Python", "NumPy", "SciPy", "PySCF"],
-      "problem": [],
-      "approach": [],
-      "pipeline": [
-        {"label": "Molecule", "detail": "PySCF integrals"},
-        {"label": "Qubit Hamiltonian", "detail": "JW / parity / BK"},
-        {"label": "Ansatz", "detail": "UCCSD, hardware-efficient"},
-        {"label": "Optimizer", "detail": "gradient-free and gradient"},
-        {"label": "Energy", "detail": "vs exact diagonalization"}
+      "summary": "A VQE stack written from the Pauli algebra up: molecular Hamiltonians, Jordan-Wigner / parity / Bravyi-Kitaev encodings with tapering, UCCSD and hardware-efficient ansätze, shot sampling, a depolarizing noise simulator and zero-noise extrapolation.",
+      "tech": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "PySCF",
+        "OpenFermion (tests)"
       ],
-      "diagram": "TODO",
-      "results": [],
-      "figures": [],
-      "learned": [],
-      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
-      "report": {"title": "qchem-vqe technical report", "pages": "TODO", "status": "in-progress"}
+      "highlight": {
+        "value": "40.7 → 0.17 mHa",
+        "label": "energy bias with zero-noise extrapolation (simulated)"
+      },
+      "problem": [
+        "Near-term quantum computers might estimate molecular energies with the variational quantum eigensolver, but the answer depends on many choices: how fermions map to qubits, which circuit ansatz, which optimizer, and how noise and finite shots are handled.",
+        "I wrote the whole pipeline myself so I could change one choice at a time and measure its effect against exact diagonalization."
+      ],
+      "approach": [
+        "Pauli strings as (x, z) bit masks, so products and commutation checks are integer operations. Jordan-Wigner, parity and Bravyi-Kitaev are all one function: a binary linear encoding q = An (mod 2). Parity tapering removes two qubits from both Hamiltonians and circuits.",
+        "Molecules from PySCF integrals (H₂, LiH in 6- and 10-qubit active spaces, linear H₄). UCCSD with selectable excitation ordering and a hardware-efficient ansatz, parameter-shift gradients, and COBYLA / L-BFGS-B / SPSA.",
+        "Noise: QWC-grouped shot sampling, native compilation with a peephole pass, a depolarizing density-matrix simulator, and zero-noise extrapolation by gate folding. OpenFermion is used only in tests, as an independent check."
+      ],
+      "pipeline": [
+        {
+          "label": "Molecule",
+          "detail": "PySCF integrals, active space"
+        },
+        {
+          "label": "Qubit Hamiltonian",
+          "detail": "JW / parity / BK, tapering"
+        },
+        {
+          "label": "Ansatz",
+          "detail": "UCCSD or hardware-efficient"
+        },
+        {
+          "label": "Estimate",
+          "detail": "statevector, shots, noise"
+        },
+        {
+          "label": "Optimize",
+          "detail": "COBYLA, L-BFGS-B, SPSA"
+        },
+        {
+          "label": "Mitigate",
+          "detail": "zero-noise extrapolation"
+        }
+      ],
+      "equations": [
+        {
+          "tex": "E(\\boldsymbol\\theta)=\\langle\\psi(\\boldsymbol\\theta)|\\hat H|\\psi(\\boldsymbol\\theta)\\rangle\\ \\ge\\ E_0",
+          "caption": "Variational principle: any trial state bounds the ground-state energy from above."
+        },
+        {
+          "tex": "\\hat H=\\sum_{pq}h_{pq}\\,a_p^{\\dagger}a_q+\\tfrac12\\sum_{pqrs}h_{pqrs}\\,a_p^{\\dagger}a_q^{\\dagger}a_r a_s\\;\\longrightarrow\\;\\sum_j c_j P_j",
+          "caption": "Second-quantized molecular Hamiltonian, mapped to a weighted sum of Pauli strings."
+        },
+        {
+          "tex": "\\frac{\\partial E}{\\partial\\theta_k}=\\tfrac12\\left[E\\!\\left(\\theta_k+\\tfrac{\\pi}{2}\\right)-E\\!\\left(\\theta_k-\\tfrac{\\pi}{2}\\right)\\right]",
+          "caption": "Parameter-shift rule for a gate exp(−iθP/2): an exact gradient from two energy evaluations."
+        }
+      ],
+      "results_note": "All results are classical simulations. Chemical accuracy = within 1.6 mHa of the exact (FCI / CASCI) energy.",
+      "results": [
+        {
+          "what": "UCCSD on the H₂ and LiH curves: max error",
+          "value": "≤ 5.8e-10 Ha",
+          "data": "simulated",
+          "source": "results/pes.json"
+        },
+        {
+          "what": "UCCSD on H₄ (4 electrons): spacings within chemical accuracy; worst error",
+          "value": "7 / 11; 3.54 mHa",
+          "data": "simulated",
+          "source": "results/ansatz_ablation.json"
+        },
+        {
+          "what": "Effect of UCCSD excitation ordering on H₄",
+          "value": "up to 1.02 mHa",
+          "data": "simulated",
+          "source": "results/ansatz_ablation.json"
+        },
+        {
+          "what": "HEA within chemical accuracy: H₂; LiH-6q cold / warm start",
+          "value": "24/25; 7/20 / 9/20",
+          "data": "simulated",
+          "source": "results/pes.json, results/ansatz_warm.json"
+        },
+        {
+          "what": "HEA on LiH-6q reaching chemical accuracy: depth L=4 / L=1",
+          "value": "4/5 / 0/5 starts",
+          "data": "simulated",
+          "source": "results/ansatz_depth.json"
+        },
+        {
+          "what": "Tapered parity on H₂: CNOT count; error at p₂ = 1e-3",
+          "value": "52 → 10; 4.2× lower",
+          "data": "simulated",
+          "source": "results/mapping_ablation.json"
+        },
+        {
+          "what": "ZNE with shots: bias; spread (Richardson / linear)",
+          "value": "40.7 → 0.17 mHa; ×2.68 / ×1.68",
+          "data": "simulated",
+          "source": "results/noise_phase2.json"
+        },
+        {
+          "what": "SPSA under shots reaching chemical accuracy: ≥1000 / 100 shots per group",
+          "value": "20/20 / 3/20 seeds",
+          "data": "simulated",
+          "source": "results/noise_phase2.json"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../qchem-vqe/results/figures/h4_pes.png",
+          "alt": "Potential energy curve of linear H4 comparing UCCSD energies to the exact curve",
+          "caption": "H₄ is where UCCSD stops being exact: 4 electrons need higher excitations."
+        },
+        {
+          "src": "../qchem-vqe/results/figures/mapping_noise.png",
+          "alt": "Energy error under depolarizing noise for Jordan-Wigner, parity, tapered parity and Bravyi-Kitaev encodings",
+          "caption": "Under gate noise the error tracks the CNOT count, so tapered parity wins."
+        },
+        {
+          "src": "../qchem-vqe/results/figures/zne_shots.png",
+          "alt": "Zero-noise extrapolation estimates and their spread as a function of shot count",
+          "caption": "ZNE removes most of the bias but multiplies the shot-noise spread."
+        }
+      ],
+      "learned": [
+        "Exactness can be an artifact of the test case. UCCSD is exact on H₂ and LiH only because they have 2 active electrons; H₄ shows the real error.",
+        "Under noise, circuit cost matters more than encoding elegance: the error follows the CNOT count. Bravyi-Kitaev was worst on LiH-6q, and shot efficiency was not monotone across molecules.",
+        "Error mitigation trades bias for variance. ZNE cut the bias from 40.7 to 0.17 mHa but widened the spread by 1.68-2.68×.",
+        "A duplicated grid point (2.2 Å twice) turned 7/20 into \"7/21\". Grids now go through `np.unique`, and the analysis deduplicates."
+      ],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/qchem-vqe",
+        "report": "https://github.com/SarthakNarang123/qchem-vqe/blob/main/report/qchem-vqe-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/qchem-vqe/blob/main/onepager/qchem-vqe-onepager.pdf"
+      },
+      "onepager_pdf": "../qchem-vqe/onepager/qchem-vqe-onepager.pdf",
+      "report": {
+        "title": "qchem-vqe: A Variational Quantum Eigensolver for Small Molecules, Built from Scratch",
+        "pages": "29"
+      }
     },
-
     {
       "slug": "ecg-arrhythmia",
       "title": "ecg-arrhythmia",
-      "subtitle": "ECG signal processing and a 1D CNN for heartbeat classification",
+      "subtitle": "Heartbeat classification on MIT-BIH, from filters to unseen patients",
       "tier": "flagship",
       "domain": "DSP + ML",
-      "status": "in-progress",
+      "status": "done",
       "year": "2026",
-      "summary": "Heartbeat classification on the MIT-BIH Arrhythmia Database: filtering and beat detection, then a 1D convolutional network, evaluated inter-patient (train and test on different people) rather than on a random beat split.",
-      "tech": ["Python", "SciPy", "PyTorch"],
-      "problem": [],
-      "approach": [],
-      "pipeline": [
-        {"label": "Raw ECG", "detail": "MIT-BIH records"},
-        {"label": "Filtering", "detail": "baseline and noise removal"},
-        {"label": "Beat detection", "detail": "R-peak segmentation"},
-        {"label": "1D CNN", "detail": "beat classifier"},
-        {"label": "Evaluation", "detail": "inter-patient split"}
+      "summary": "A filter front end and a Pan-Tompkins QRS detector implemented from the 1985 paper, then beat classification with gradient boosting and a 1D CNN, evaluated on patients the model has never seen.",
+      "tech": [
+        "Python",
+        "SciPy",
+        "PyTorch",
+        "scikit-learn",
+        "wfdb"
       ],
-      "diagram": "TODO",
-      "results": [],
-      "figures": [],
-      "learned": [],
-      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
-      "report": {"title": "ecg-arrhythmia technical report", "pages": "TODO", "status": "in-progress"}
+      "highlight": {
+        "value": "0.948 → 0.514",
+        "label": "macro-F1, random beat split vs unseen patients"
+      },
+      "problem": [
+        "Many ECG papers report near-perfect arrhythmia accuracy by splitting beats at random, so the same patient's beats land in both training and test sets. A deployed model meets new patients.",
+        "I wanted to build the signal chain properly and measure how much of the usual accuracy survives an inter-patient split (de Chazal et al. 2004, DS1 train / DS2 test)."
+      ],
+      "approach": [
+        "Signal-processing first: a justified filter front end, then a Pan-Tompkins QRS detector (band-pass, derivative, squaring, moving-window integration, adaptive thresholds) written from the paper and scored on all 48 records.",
+        "Beats grouped into AAMI EC57 classes (N, S, V, F). A gradient-boosting model on RR-interval and morphology features against a 1D CNN, each evaluated both intra-patient and inter-patient.",
+        "All model selection by patient-grouped cross-validation on DS1 only, with paired bootstrap confidence intervals on DS2."
+      ],
+      "pipeline": [
+        {
+          "label": "Raw ECG",
+          "detail": "MIT-BIH, 360 Hz"
+        },
+        {
+          "label": "Filtering",
+          "detail": "baseline and noise removal"
+        },
+        {
+          "label": "Pan-Tompkins",
+          "detail": "QRS detection"
+        },
+        {
+          "label": "Features / beats",
+          "detail": "RR intervals, morphology"
+        },
+        {
+          "label": "Classifier",
+          "detail": "GBM or 1D CNN"
+        },
+        {
+          "label": "Evaluation",
+          "detail": "DS1 → DS2, unseen patients"
+        }
+      ],
+      "diagram": {
+        "src": "../ecg-arrhythmia/results/figures/signal_chain.png",
+        "alt": "Block diagram of the ECG signal chain from raw signal through filters and QRS detection to beat classification",
+        "caption": "The signal chain as built (from the one-pager)."
+      },
+      "equations": [
+        {
+          "tex": "x'(n)=\\tfrac18\\big(-x(n-2)-2x(n-1)+2x(n+1)+x(n+2)\\big)",
+          "caption": "Pan-Tompkins five-point derivative of the band-passed signal."
+        },
+        {
+          "tex": "y(n)=\\frac{1}{N}\\sum_{i=0}^{N-1}\\big[x'(n-i)\\big]^2",
+          "caption": "Squaring and moving-window integration; adaptive thresholds then pick the QRS peaks."
+        },
+        {
+          "tex": "\\mathrm{Se}=\\frac{TP}{TP+FN},\\qquad \\mathrm{PPV}=\\frac{TP}{TP+FP}",
+          "caption": "Detection sensitivity and positive predictive value (150 ms match window)."
+        },
+        {
+          "tex": "\\text{macro-}F_1=\\frac14\\sum_{c\\in\\{N,S,V,F\\}}\\frac{2P_cR_c}{P_c+R_c}",
+          "caption": "Macro-F1 over the four AAMI classes, so rare classes count as much as normal beats."
+        }
+      ],
+      "results_note": "Real MIT-BIH data. Brackets are bootstrap 95% confidence intervals on DS2.",
+      "results": [
+        {
+          "what": "Pan-Tompkins detection, 48 records: Se / PPV",
+          "value": "99.76% / 98.68%",
+          "data": "real",
+          "source": "results/detection.json"
+        },
+        {
+          "what": "GBM macro-F1: random beat split vs unseen patients",
+          "value": "0.948 vs 0.514",
+          "data": "real",
+          "source": "results/classification.json"
+        },
+        {
+          "what": "Selected GBM on DS2: macro-F1",
+          "value": "0.649 [0.53, 0.67]",
+          "data": "real",
+          "source": "results/phase2/phase2.json"
+        },
+        {
+          "what": "S-beat sensitivity, baseline → selected GBM",
+          "value": "11.5% → 31.7%",
+          "data": "real",
+          "source": "results/phase2/phase2.json"
+        },
+        {
+          "what": "Paired S-sensitivity gain; macro-F1 gain (not significant)",
+          "value": "+0.201 [+0.03, +0.25]; +0.136 [−0.01, +0.17]",
+          "data": "real",
+          "source": "results/phase2/phase2.json"
+        },
+        {
+          "what": "S-beat PPV, selected GBM",
+          "value": "36.3%",
+          "data": "real",
+          "source": "results/phase2/phase2.json"
+        },
+        {
+          "what": "1D CNN with patient channel: macro-F1 (phase 1: 0.454)",
+          "value": "0.528 ± 0.012",
+          "data": "real",
+          "source": "results/phase2/cnn_template.json"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../ecg-arrhythmia/results/figures/pt_stages.png",
+          "alt": "Pan-Tompkins stages on an ECG segment: filtered, derivative, squared and integrated signals with detected peaks",
+          "caption": "Pan-Tompkins stages on a real record."
+        },
+        {
+          "src": "../ecg-arrhythmia/results/figures/phase2_final_bars.png",
+          "alt": "Bar chart comparing per-class metrics of the baseline and selected models on DS2",
+          "caption": "Per-class results on unseen patients (DS2)."
+        },
+        {
+          "src": "../ecg-arrhythmia/results/figures/confusion_phase2_best.png",
+          "alt": "Confusion matrix of the selected model on DS2",
+          "caption": "Most remaining errors are S beats labelled normal."
+        }
+      ],
+      "learned": [
+        "Data leakage can hide inside a tool's defaults. Gradient boosting's early stopping drew a random, intra-patient 10% validation split; the leaky run reported 43.4% S sensitivity. With early stopping off everywhere, it is 31.7%.",
+        "The random-split vs inter-patient gap (0.948 vs 0.514) is the main result: a random beat split mostly measures how well the model knows patients it has already seen.",
+        "Supraventricular (S) beats are the hard class. Without P-wave features, a single lead cannot separate many of them from normal beats.",
+        "A paper's detector logic involves trade-offs: threshold halving on irregular RR intervals raises sensitivity but more than doubles false positives."
+      ],
+      "limitations": [
+        "No P-wave features; a single lead; classification uses reference R-peak positions rather than my own detections."
+      ],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/ecg-arrhythmia",
+        "report": "https://github.com/SarthakNarang123/ecg-arrhythmia/blob/main/report/ecg-arrhythmia-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/ecg-arrhythmia/blob/main/onepager/ecg-arrhythmia-onepager.pdf"
+      },
+      "onepager_pdf": "../ecg-arrhythmia/onepager/ecg-arrhythmia-onepager.pdf",
+      "report": {
+        "title": "ecg-arrhythmia: Heartbeat Classification on MIT-BIH, from Filters to Unseen Patients",
+        "pages": "26"
+      }
     },
-
     {
       "slug": "alphazero-c4",
       "title": "alphazero-c4",
-      "subtitle": "AlphaZero-style self-play for Connect Four",
+      "subtitle": "AlphaZero-style self-play for Connect Four, checked against a perfect solver",
       "tier": "flagship",
       "domain": "RL",
-      "status": "in-progress",
+      "status": "phase-1",
       "year": "2026",
-      "summary": "Monte Carlo tree search guided by a policy-value network, trained only by self-play on Connect Four, a game small enough to train on a laptop CPU.",
-      "tech": ["Python", "PyTorch"],
-      "problem": [],
-      "approach": [],
-      "pipeline": [
-        {"label": "Self-play", "detail": "MCTS + network"},
-        {"label": "Replay buffer", "detail": "games and visit counts"},
-        {"label": "Training", "detail": "policy + value loss"},
-        {"label": "Evaluation", "detail": "vs earlier versions and baselines"}
+      "summary": "Monte Carlo tree search guided by a ResNet policy-value network, trained only by self-play, and measured against a perfect Connect Four solver I wrote for the purpose.",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "Numba"
       ],
-      "diagram": "TODO",
-      "results": [],
-      "figures": [],
-      "learned": [],
-      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
-      "report": {"title": "alphazero-c4 technical report", "pages": "TODO", "status": "in-progress"}
+      "highlight": {
+        "value": "90.7%",
+        "label": "held-out solver positions played value-preserving"
+      },
+      "notice": "Phase 1 is complete. Ablations, the technical report and the one-pager are in progress.",
+      "problem": [
+        "Self-play agents are usually judged by playing each other, which says little about how close they are to perfect play. Connect Four is small enough to solve, so every move can be scored against the true game value."
+      ],
+      "approach": [
+        "A bitboard engine and a perfect solver (Numba negamax with alpha-beta, a transposition table, null-window search and move ordering) that matches unpruned minimax exactly and reproduces the known empty-board values.",
+        "Batched PUCT MCTS with Dirichlet noise, a ResNet policy/value network, multiprocess self-play and a resumable training loop. The main run: 64 channels × 5 blocks, 40 iterations, 7,680 games, about 4.4 hours on CPU.",
+        "Evaluation by move accuracy on 1,000 solved positions, an arena with Elo and bootstrap confidence intervals, and games against the solver."
+      ],
+      "pipeline": [
+        {
+          "label": "Self-play",
+          "detail": "PUCT MCTS, Dirichlet noise"
+        },
+        {
+          "label": "Replay buffer",
+          "detail": "positions, visit counts, outcomes"
+        },
+        {
+          "label": "Training",
+          "detail": "ResNet policy + value"
+        },
+        {
+          "label": "Arena",
+          "detail": "Elo with bootstrap CIs"
+        },
+        {
+          "label": "Solver check",
+          "detail": "move accuracy vs perfect play"
+        }
+      ],
+      "equations": [
+        {
+          "tex": "a^{*}=\\arg\\max_a\\left[Q(s,a)+c_{\\text{puct}}\\,P(s,a)\\,\\frac{\\sqrt{\\sum_b N(s,b)}}{1+N(s,a)}\\right]",
+          "caption": "PUCT selection: value estimate plus a prior-weighted exploration bonus."
+        },
+        {
+          "tex": "\\ell=(z-v)^2-\\boldsymbol{\\pi}^{\\top}\\log\\mathbf{p}+c\\,\\lVert\\theta\\rVert^2",
+          "caption": "Training loss: value error against the game outcome, policy cross-entropy against MCTS visit counts, weight decay."
+        },
+        {
+          "tex": "P(A\\text{ beats }B)=\\frac{1}{1+10^{(R_B-R_A)/400}}",
+          "caption": "Elo model fitted to arena results (random play = 0)."
+        }
+      ],
+      "results_note": "Phase-1 main run. Accuracy is on 1,000 held-out positions from random play, scored by the solver; \"value-preserving\" means the move keeps the game-theoretic result.",
+      "results": [
+        {
+          "what": "Final net + MCTS 100: value-preserving / exactly optimal",
+          "value": "90.7% / 71.2%",
+          "data": "measured",
+          "source": "results/accuracy_main.json"
+        },
+        {
+          "what": "Untrained net + same search; trained raw policy",
+          "value": "78.7%; 81.7%",
+          "data": "measured",
+          "source": "results/accuracy_main.json"
+        },
+        {
+          "what": "Test-time search, 0 → 800 simulations",
+          "value": "81.7% → 92.2%",
+          "data": "measured",
+          "source": "results/accuracy_vs_sims_main.json"
+        },
+        {
+          "what": "Elo: iteration 40 vs pure-MCTS UCT-500",
+          "value": "1114 [994, 1263] vs 918 [802, 1059]",
+          "data": "measured",
+          "source": "results/elo_main.json"
+        },
+        {
+          "what": "Head-to-head score vs UCT-500",
+          "value": "64.3%",
+          "data": "measured",
+          "source": "results/elo_main.json"
+        },
+        {
+          "what": "vs perfect solver: won starts converted / drawn starts held",
+          "value": "8/19 / 0/2",
+          "data": "measured",
+          "source": "results/vs_solver_main.json"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../alphazero-c4/results/accuracy_vs_sims_main.png",
+          "alt": "Move accuracy against the number of MCTS simulations at test time",
+          "caption": "More search at test time keeps helping, from 81.7% to 92.2%."
+        },
+        {
+          "src": "../alphazero-c4/results/elo_main.png",
+          "alt": "Elo rating of each training iteration with confidence intervals and baseline players",
+          "caption": "Elo across training iterations, with bootstrap intervals."
+        },
+        {
+          "src": "../alphazero-c4/results/training_main.png",
+          "alt": "Training losses for policy and value over iterations",
+          "caption": "Policy and value losses over the main run."
+        }
+      ],
+      "learned": [
+        "Random-play positions make a weak test set: an untrained net with 100 simulations already reaches 78.7%. A harder set drawn from strong play is planned.",
+        "Search and learning both matter. Test-time simulations take the trained net from 81.7% to 92.2%, but the agent still lost to the solver from the empty board as both first and second player.",
+        "Writing the solver first paid off: it scores every move exactly. Its cost is real too: early-position solves take hours on this CPU, so an opening book is next."
+      ],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/alphazero-c4",
+        "report": "TODO",
+        "onepager": "TODO"
+      },
+      "report": {
+        "title": "alphazero-c4 technical report",
+        "pages": "TODO"
+      }
     },
-
     {
       "slug": "paperscout",
       "title": "paperscout",
-      "subtitle": "Agentic retrieval-augmented search over arXiv",
+      "subtitle": "Measuring retrieval quality in an agentic RAG assistant over arXiv",
       "tier": "flagship",
       "domain": "LLM systems",
-      "status": "in-progress",
+      "status": "done",
       "year": "2026",
-      "summary": "An agent that answers research questions by searching and reading arXiv papers, retrieving the relevant passages, and citing them.",
-      "tech": ["Python"],
-      "problem": [],
-      "approach": [],
-      "pipeline": [
-        {"label": "Question", "detail": "user query"},
-        {"label": "Search", "detail": "arXiv"},
-        {"label": "Retrieve", "detail": "chunk and rank passages"},
-        {"label": "Agent", "detail": "read, decide, iterate"},
-        {"label": "Answer", "detail": "with citations"}
+      "summary": "A research assistant that retrieves passages from 200 arXiv papers, answers with citations and checks each citation with an NLI model. The work is mostly measurement: which retrievers, rerankers and chunkers actually help.",
+      "tech": [
+        "Python",
+        "FAISS",
+        "sentence-transformers",
+        "FastAPI",
+        "Streamlit"
       ],
-      "diagram": "TODO",
-      "results": [],
-      "figures": [],
-      "learned": [],
-      "links": {"repo": "TODO", "report": "TODO", "onepager": "TODO"},
-      "report": {"title": "paperscout technical report", "pages": "TODO", "status": "in-progress"}
+      "highlight": {
+        "value": "0.81 vs 0.55",
+        "label": "recall@5, my BM25 vs the best dense retriever"
+      },
+      "problem": [
+        "Retrieval-augmented generation is often built by stacking components (dense embeddings, hybrid fusion, rerankers, agent loops) on the assumption that each one helps. I wanted to measure each piece on a fixed question set with confidence intervals and significance tests."
+      ],
+      "approach": [
+        "Ingestion: an arXiv client, a 200-paper corpus pinned in a manifest, a section-aware PDF parser, and fixed / recursive / section chunkers.",
+        "Retrieval: BM25 written from scratch, MiniLM and BGE-small embeddings with FAISS, plain and weighted reciprocal-rank fusion, and cross-encoder reranking, with per-stage timings.",
+        "Agent: plan → retrieve → judge → rewrite → answer, then an NLI citation verifier (SummaC-style windows). It runs with Claude, Ollama or a non-LLM fallback, behind FastAPI and a Streamlit UI. Evaluated on 103 questions."
+      ],
+      "pipeline": [
+        {
+          "label": "Corpus",
+          "detail": "200 arXiv papers, pinned"
+        },
+        {
+          "label": "Parse + chunk",
+          "detail": "section-aware"
+        },
+        {
+          "label": "Retrieve",
+          "detail": "BM25, dense, RRF"
+        },
+        {
+          "label": "Rerank",
+          "detail": "cross-encoder"
+        },
+        {
+          "label": "Agent",
+          "detail": "plan, judge, rewrite, answer"
+        },
+        {
+          "label": "Verify",
+          "detail": "NLI citation check"
+        }
+      ],
+      "equations": [
+        {
+          "tex": "\\mathrm{BM25}(q,d)=\\sum_{t\\in q}\\mathrm{IDF}(t)\\,\\frac{f_{t,d}\\,(k_1+1)}{f_{t,d}+k_1\\left(1-b+b\\,\\frac{|d|}{\\mathrm{avgdl}}\\right)}",
+          "caption": "BM25 scoring, implemented from scratch."
+        },
+        {
+          "tex": "\\mathrm{RRF}(d)=\\sum_{r\\in R}\\frac{w_r}{k+\\mathrm{rank}_r(d)}",
+          "caption": "(Weighted) reciprocal-rank fusion of several retrievers."
+        },
+        {
+          "tex": "\\mathrm{MRR@10}=\\frac{1}{|Q|}\\sum_{q\\in Q}\\frac{1}{\\mathrm{rank}_q}\\ (0\\text{ if }\\mathrm{rank}_q>10)",
+          "caption": "Mean reciprocal rank of the first gold passage."
+        }
+      ],
+      "results_note": "103 questions, section chunking. Brackets are 95% bootstrap intervals; n.s. = not significant after correction.",
+      "results": [
+        {
+          "what": "BM25 recall@5",
+          "value": "0.81 [0.73, 0.87]",
+          "data": "measured",
+          "source": "results/retrieval_ablation.csv"
+        },
+        {
+          "what": "Dense MiniLM / BGE-small recall@5 (both significantly below BM25)",
+          "value": "0.41 / 0.55",
+          "data": "measured",
+          "source": "results/retrieval_ablation.csv, results/significance.csv"
+        },
+        {
+          "what": "BM25 recall@5 on questions naming no system (n = 62)",
+          "value": "0.79",
+          "data": "measured",
+          "source": "results/name_split.csv"
+        },
+        {
+          "what": "Cross-encoder on BM25: recall@1; recall@5 (n.s.)",
+          "value": "0.46 → 0.56; 0.81 → 0.72",
+          "data": "measured",
+          "source": "results/retrieval_ablation.csv"
+        },
+        {
+          "what": "Best MRR@10 / nDCG@10 (hybrid MiniLM + cross-encoder)",
+          "value": "0.65 / 0.70",
+          "data": "measured",
+          "source": "results/retrieval_ablation.csv"
+        },
+        {
+          "what": "Chunk size 100 / 200 / 400 tokens: BM25 recall@5",
+          "value": "0.70 / 0.81 / 0.77",
+          "data": "measured",
+          "source": "results/phase2_ablations.csv"
+        },
+        {
+          "what": "Agent: single pass vs feedback loop, evidence in context",
+          "value": "0.73 vs 0.72",
+          "data": "measured",
+          "source": "results/agent_eval_extractive.json"
+        },
+        {
+          "what": "NLI verifier: genuine vs wrong-chunk citations supported",
+          "value": "0.91 vs 0.09",
+          "data": "measured",
+          "source": "results/agent_eval_extractive.json"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../paperscout/results/figures/retrievers_recall_at_5.png",
+          "alt": "Recall at 5 for BM25, dense, hybrid and reranked retrievers with confidence intervals",
+          "caption": "BM25 beats both dense encoders on this corpus."
+        },
+        {
+          "src": "../paperscout/results/figures/chunking_recall_at_5.png",
+          "alt": "Recall at 5 for different chunking strategies and sizes",
+          "caption": "Chunking choices move recall more than most model swaps."
+        },
+        {
+          "src": "../paperscout/results/figures/latency_per_stage.png",
+          "alt": "Latency per pipeline stage on CPU",
+          "caption": "Where the time goes on a laptop CPU."
+        }
+      ],
+      "learned": [
+        "Simple baselines deserve a real chance. On technical papers full of system names, BM25 beat both small dense encoders, and still did (0.79) on questions that name no system.",
+        "A metric can punish a correct answer. The reranker lost 14 gold hits, and when I labelled them by hand, 6 were false misses: it found an equally good passage the labels didn't count.",
+        "More agent machinery did not help retrieval here: a query-rewriting loop gave 0.72 vs 0.73 for a single pass.",
+        "The generative evaluation with an LLM still needs an API key, and the Dockerfile is written but not built. The report says so."
+      ],
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/paperscout",
+        "report": "https://github.com/SarthakNarang123/paperscout/blob/main/report/paperscout-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/paperscout/blob/main/onepager/paperscout-onepager.pdf"
+      },
+      "onepager_pdf": "../paperscout/onepager/paperscout-onepager.pdf",
+      "report": {
+        "title": "paperscout: Measuring Retrieval Quality in an Agentic RAG Assistant over arXiv Papers",
+        "pages": "27"
+      }
     },
-
     {
-      "slug": "diffusion-mnist",
-      "title": "diffusion-mnist",
-      "subtitle": "A denoising diffusion model trained on MNIST",
-      "tier": "small",
-      "domain": "ML",
-      "status": "planned",
+      "slug": "glove",
+      "title": "GLOVE",
+      "subtitle": "Sign-to-speech sensor glove for ASL (DubHacks 2026, team project)",
+      "tier": "featured",
+      "role": "Co-lead: sensing hardware, firmware, recognition pipeline",
+      "domain": "Embedded + ML",
+      "status": "done",
       "year": "2026",
-      "summary": "A small denoising diffusion model for handwritten digits.",
-      "links": {"repo": "TODO"}
+      "summary": "A one-handed glove that recognizes 23 everyday ASL signs from flex sensors and an IMU and speaks them as English sentences, with no camera. It recognizes isolated signs; it does not translate ASL.",
+      "tech": [
+        "Arduino UNO Q",
+        "ADS1115",
+        "Betaflight/MSP",
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Claude API",
+        "ElevenLabs"
+      ],
+      "highlight": {
+        "value": "93%",
+        "label": "accuracy on an unseen signer, real glove, 23 signs + none"
+      },
+      "problem": [
+        "We wanted sign recognition that works with no camera and in any light. The glove reads hand shape and motion directly and speaks the result, and every accuracy is measured on a signer the model has not seen."
+      ],
+      "approach": [
+        "Hardware: four flex sensors on 3.3 V voltage dividers read by a 16-bit ADC over I²C. Bench readings showed clone sensors, so we re-sized the divider resistors (47 kΩ planned, 27-33 kΩ used). For motion, we read an FPV drone flight controller over its MSP serial protocol, measured its gyro scale by hand, and fixed a USB brownout by isolating its power.",
+        "Recognition: a motion-energy threshold cuts out each sign, which becomes 514 engineered features. A 300-tree random forest (hand shape and orientation) is blended 0.65 / 0.35 with a dynamic-time-warping nearest-neighbour model (movement shape at any speed). A confidence gate lets it answer \"unknown\" instead of guessing.",
+        "Output: Claude turns the gloss sequence into an English sentence and ElevenLabs speaks it."
+      ],
+      "pipeline": [
+        {
+          "label": "Glove",
+          "detail": "4 flex + IMU, 50 frames/s"
+        },
+        {
+          "label": "Segment",
+          "detail": "motion-energy thresholds"
+        },
+        {
+          "label": "Features",
+          "detail": "514: shape, speed, tilt"
+        },
+        {
+          "label": "Classify",
+          "detail": "forest + DTW, or \"unknown\""
+        },
+        {
+          "label": "Sentence",
+          "detail": "Claude, glosses → English"
+        },
+        {
+          "label": "Speech",
+          "detail": "ElevenLabs voice"
+        }
+      ],
+      "diagram": {
+        "src": "../_portfolio/glove/figures/signal-path.png",
+        "alt": "Circuit diagram of the glove signal path: flex-sensor voltage dividers into a 16-bit ADC over I2C, and a flight controller over UART",
+        "caption": "The signal path as built: flex-sensor dividers on the 3.3 V rail into a 16-bit ADC; the flight controller supplies motion data over UART."
+      },
+      "equations": [
+        {
+          "tex": "V_{\\text{out}}=3.3\\,\\mathrm{V}\\cdot\\frac{R_{\\text{fixed}}}{R_{\\text{flex}}+R_{\\text{fixed}}}",
+          "caption": "Flex-sensor voltage divider, one per finger, with R_fixed = 27-33 kΩ."
+        },
+        {
+          "tex": "\\mathrm{LSB}=\\frac{4.096\\,\\mathrm{V}}{2^{15}}=125\\,\\mu\\mathrm{V}",
+          "caption": "ADS1115 16-bit ADC resolution at the ±4.096 V range."
+        },
+        {
+          "tex": "D(i,j)=d(i,j)+\\min\\{D(i-1,j),\\,D(i,j-1),\\,D(i-1,j-1)\\}",
+          "caption": "Dynamic-time-warping recurrence: matches movement shape at any speed."
+        },
+        {
+          "tex": "s=0.65\\,s_{\\text{forest}}+0.35\\,s_{\\text{DTW}}",
+          "caption": "Blended score; the answer is \"unknown\" if max s is below the confidence threshold."
+        }
+      ],
+      "results_note": "Only the first two rows are from the real glove. \"Simulated\" means the same pipeline re-run on synthetic glove data with a new signer.",
+      "results": [
+        {
+          "what": "Unseen signer, 23 signs + none (1 held-out signer)",
+          "value": "93%",
+          "data": "real",
+          "source": "glove-onepager.pdf"
+        },
+        {
+          "what": "Classification time per sign",
+          "value": "13 ms",
+          "data": "real",
+          "source": "glove-onepager.pdf"
+        },
+        {
+          "what": "Ensemble / forest / DTW alone, 23 signs",
+          "value": "95.0 / 94.6 / 92.7%",
+          "data": "simulated",
+          "source": "glove-onepager.pdf"
+        },
+        {
+          "what": "Ensemble at 100 signs",
+          "value": "94.1%",
+          "data": "simulated",
+          "source": "glove-onepager.pdf"
+        },
+        {
+          "what": "Accuracy on accepted signs (17% deferred as unknown)",
+          "value": "99.7%",
+          "data": "simulated",
+          "source": "glove-onepager.pdf"
+        },
+        {
+          "what": "Ablation: IMU only / fingers only (chance 4%)",
+          "value": "74% / 65%",
+          "data": "simulated",
+          "source": "glove-onepager.pdf"
+        }
+      ],
+      "figures": [
+        {
+          "src": "../_portfolio/glove/figures/glove-photo.png",
+          "alt": "The glove as built, with four flex sensors, a drone flight controller and an Arduino UNO Q on the wrist",
+          "caption": "The glove as built: four flex sensors, a drone flight controller as the IMU, and the UNO Q with a 16-bit ADC on the wrist."
+        }
+      ],
+      "learned": [
+        "Measure the parts before trusting the datasheet. Bench readings showed clone flex sensors, and the divider resistors had to change.",
+        "Repurposed hardware works if you do the protocol work: a drone flight controller became the IMU over MSP once we calibrated its gyro scale and isolated its power.",
+        "Both sensor groups are needed. Removing either drops accuracy to 65-74% (simulated), and a confidence gate that says \"unknown\" is better than a confident wrong word."
+      ],
+      "links": {
+        "repo": "https://github.com/varun-iyer26/glove-studio",
+        "onepager": "assets/pdf/glove-onepager.pdf"
+      },
+      "onepager_pdf": "../_portfolio/glove/glove-onepager.pdf"
     },
     {
-      "slug": "rl-snake",
-      "title": "rl-snake",
-      "subtitle": "Reinforcement learning for Snake in pure NumPy",
+      "slug": "snake-rl",
+      "title": "snake-rl",
+      "subtitle": "Learning Snake with hand-written backpropagation",
       "tier": "small",
       "domain": "RL",
-      "status": "planned",
+      "status": "done",
       "year": "2026",
-      "summary": "A Snake agent trained with reinforcement learning, no deep-learning framework.",
-      "links": {"repo": "TODO"}
+      "summary": "DQN and REINFORCE in pure NumPy with my own backprop and Adam, against three hand-written baselines. No learned agent beats the flood-fill heuristic.",
+      "highlight": {
+        "value": "72.5 vs 51.0",
+        "label": "mean score, flood-fill heuristic vs best DQN (10×10, 3 seeds)"
+      },
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/snake-rl",
+        "report": "https://github.com/SarthakNarang123/snake-rl/blob/main/report/snake-rl-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/snake-rl/blob/main/onepager/snake-rl-onepager.pdf"
+      },
+      "report": {
+        "title": "snake-rl: Learning Snake with hand-written backpropagation",
+        "pages": "13"
+      }
     },
     {
-      "slug": "intrusion-detector",
-      "title": "intrusion-detector",
-      "subtitle": "Network intrusion detection",
+      "slug": "netids",
+      "title": "netids",
+      "subtitle": "Network intrusion detection tested across captures",
       "tier": "small",
       "domain": "Security + ML",
-      "status": "planned",
+      "status": "done",
       "year": "2026",
-      "summary": "A classifier that flags malicious network traffic.",
-      "links": {"repo": "TODO"}
+      "summary": "Trained on the January UNSW-NB15 capture and tested on February. Ranking transfers, but the alert threshold does not.",
+      "highlight": {
+        "value": "0.995 / 20.3%",
+        "label": "PR-AUC, and benign flows flagged at a 1%-FPR threshold"
+      },
+      "links": {
+        "repo": "https://github.com/SarthakNarang123/netids",
+        "report": "https://github.com/SarthakNarang123/netids/blob/main/report/netids-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/netids/blob/main/onepager/netids-onepager.pdf"
+      },
+      "report": {
+        "title": "netids: Network intrusion detection tested across captures",
+        "pages": "12"
+      }
+    },
+    {
+      "slug": "tinydiffusion",
+      "title": "tinydiffusion",
+      "subtitle": "A small denoising diffusion model",
+      "tier": "small",
+      "domain": "ML",
+      "status": "in-progress",
+      "year": "2026",
+      "summary": "A small denoising diffusion model trained on MNIST digits. Training is still running.",
+      "links": {
+        "repo": "TODO"
+      }
     }
   ]
 }
