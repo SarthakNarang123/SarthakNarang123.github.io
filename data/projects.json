@@ -20,16 +20,6 @@
       {
         "label": "Portfolio (PDF)",
         "url": "portfolio.pdf"
-      },
-      {
-        "label": "Email",
-        "url": "TODO_EMAIL",
-        "kind": "email"
-      },
-      {
-        "label": "Résumé",
-        "url": "TODO",
-        "note": "TODO: add resume.pdf at the site root and set this to \"resume.pdf\""
       }
     ],
     "portfolio_pdf": "portfolio.pdf",
