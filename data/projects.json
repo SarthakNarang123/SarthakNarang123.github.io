@@ -33,11 +33,10 @@
       }
     ],
     "portfolio_pdf": "portfolio.pdf",
-    "portfolio_title": "Engineering portfolio",
-    "portfolio_note": "draft"
+    "portfolio_title": "Engineering portfolio"
   },
   "copy": {
-    "../_portfolio/out/Sarthak_Narang_Engineering_Portfolio_DRAFT.pdf": "portfolio.pdf",
+    "../_portfolio/out/Sarthak_Narang_Engineering_Portfolio.pdf": "portfolio.pdf",
     "../_portfolio/glove/glove-onepager.pdf": "assets/pdf/glove-onepager.pdf"
   },
   "projects": [
@@ -664,7 +663,7 @@
       "subtitle": "AlphaZero-style self-play for Connect Four, checked against a perfect solver",
       "tier": "flagship",
       "domain": "RL",
-      "status": "phase-1",
+      "status": "done",
       "year": "2026",
       "summary": "Monte Carlo tree search guided by a ResNet policy-value network, trained only by self-play, and measured against a perfect Connect Four solver I wrote for the purpose.",
       "tech": [
@@ -676,14 +675,14 @@
         "value": "90.7%",
         "label": "held-out solver positions played value-preserving"
       },
-      "notice": "Phase 1 is complete. Ablations, the technical report and the one-pager are in progress.",
       "problem": [
         "Self-play agents are usually judged by playing each other, which says little about how close they are to perfect play. Connect Four is small enough to solve, so every move can be scored against the true game value."
       ],
       "approach": [
         "A bitboard engine and a perfect solver (Numba negamax with alpha-beta, a transposition table, null-window search and move ordering) that matches unpruned minimax exactly and reproduces the known empty-board values.",
-        "Batched PUCT MCTS with Dirichlet noise, a ResNet policy/value network, multiprocess self-play and a resumable training loop. The main run: 64 channels × 5 blocks, 40 iterations, 7,680 games, about 4.4 hours on CPU.",
-        "Evaluation by move accuracy on 1,000 solved positions, an arena with Elo and bootstrap confidence intervals, and games against the solver."
+        "Batched PUCT MCTS with Dirichlet noise, a ResNet policy/value network, multiprocess self-play and a resumable training loop. The main run: 64 channels × 5 blocks, 40 iterations, 7,680 games, about 3.4 hours of CPU compute.",
+        "Evaluation by move accuracy on 1,000 solved positions, an arena with Elo and bootstrap confidence intervals, and games against the solver.",
+        "Phase 2: ablations at an equal budget of 15 iterations (a second seed, a 60k-parameter net, no Dirichlet noise), a failure analysis of the games lost to the solver, and a solver benchmark."
       ],
       "pipeline": [
         {
@@ -721,7 +720,7 @@
           "caption": "Elo model fitted to arena results (random play = 0)."
         }
       ],
-      "results_note": "Phase-1 main run. Accuracy is on 1,000 held-out positions from random play, scored by the solver; \"value-preserving\" means the move keeps the game-theoretic result.",
+      "results_note": "Main run unless noted. Accuracy is on 1,000 held-out positions from random play, scored by the solver; \"value-preserving\" means the move keeps the game-theoretic result. Ablations run 15 iterations each and are compared with the main run at iteration 15.",
       "results": [
         {
           "what": "Final net + MCTS 100: value-preserving / exactly optimal",
@@ -758,6 +757,42 @@
           "value": "8/19 / 0/2",
           "data": "measured",
           "source": "results/vs_solver_main.json"
+        },
+        {
+          "what": "Ablation: seed-1 replicate vs main (run-to-run noise)",
+          "value": "2.3 pts MCTS accuracy; +10 Elo",
+          "data": "measured",
+          "source": "results/ablations.json"
+        },
+        {
+          "what": "Ablation: small net (60k params), raw policy; with search",
+          "value": "73.7% vs 77.2%; 86.7% vs 86.3%",
+          "data": "measured",
+          "source": "results/ablations.json"
+        },
+        {
+          "what": "Ablation: no Dirichlet noise, MCTS accuracy; Elo",
+          "value": "86.4%; +21 [−20, 61]",
+          "data": "measured",
+          "source": "results/ablations.json"
+        },
+        {
+          "what": "First value-losing move in games lost to the solver",
+          "value": "ply ~16, ~20 plies before the loss",
+          "data": "measured",
+          "source": "results/failure_analysis.json"
+        },
+        {
+          "what": "Value-head sign agreement: won / drawn positions",
+          "value": "70% / 29%",
+          "data": "measured",
+          "source": "results/failure_analysis.json"
+        },
+        {
+          "what": "Solver speed; empty-board solve",
+          "value": "1.2-1.8 M nodes/s; 6.7 h",
+          "data": "measured",
+          "source": "results/solver_bench.json"
         }
       ],
       "figures": [
@@ -772,25 +807,29 @@
           "caption": "Elo across training iterations, with bootstrap intervals."
         },
         {
-          "src": "../alphazero-c4/results/training_main.png",
-          "alt": "Training losses for policy and value over iterations",
-          "caption": "Policy and value losses over the main run."
+          "src": "../alphazero-c4/results/ablations.png",
+          "alt": "Bar charts comparing MCTS accuracy and Elo of the ablation runs with the main run at iteration 15",
+          "caption": "Ablations at an equal 15-iteration budget. The seed-to-seed difference is as large as any ablation effect."
         }
       ],
       "learned": [
-        "Random-play positions make a weak test set: an untrained net with 100 simulations already reaches 78.7%. A harder set drawn from strong play is planned.",
-        "Search and learning both matter. Test-time simulations take the trained net from 81.7% to 92.2%, but the agent still lost to the solver from the empty board as both first and second player.",
-        "Writing the solver first paid off: it scores every move exactly. Its cost is real too: early-position solves take hours on this CPU, so an opening book is next."
+        "Check your noise floor before reading ablations. A second seed moved accuracy by 2.3 points and Elo by 10, as much as any ablation, so none of the ablation effects is clearly real.",
+        "A 60k-parameter net has a weaker raw policy (73.7% vs 77.2%) but matches the main net once search is added, at about a third of the wall-clock.",
+        "Removing Dirichlet noise made no measurable difference; temperature sampling probably already gives enough exploration.",
+        "The losses are long-horizon errors: the first value-losing move comes around ply 16, about 20 plies before the game is lost, and the value head gets the sign of drawn positions right only 29% of the time.",
+        "Random-play positions make a weak test set: an untrained net with 100 simulations already reaches 78.7%. A harder set from strong play is the next step.",
+        "Reading the logs again matters: phase 1 reported ~4.4 h of training, but two stalled iterations meant the real compute was ~3.4 h. The numbers were corrected everywhere."
       ],
       "links": {
         "repo": "https://github.com/SarthakNarang123/alphazero-c4",
-        "report": "TODO",
-        "onepager": "TODO"
+        "report": "https://github.com/SarthakNarang123/alphazero-c4/blob/main/report/alphazero-c4-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/alphazero-c4/blob/main/onepager/alphazero-c4-onepager.pdf"
       },
       "report": {
-        "title": "alphazero-c4 technical report",
-        "pages": "TODO"
-      }
+        "title": "alphazero-c4: Self-play reinforcement learning for Connect Four on a laptop CPU, measured against a perfect solver",
+        "pages": "26"
+      },
+      "onepager_pdf": "../alphazero-c4/onepager/alphazero-c4-onepager.pdf"
     },
     {
       "slug": "paperscout",
@@ -1132,14 +1171,24 @@
     {
       "slug": "tinydiffusion",
       "title": "tinydiffusion",
-      "subtitle": "A small denoising diffusion model",
+      "subtitle": "DDPM and DDIM on MNIST, from the equations",
       "tier": "small",
       "domain": "ML",
-      "status": "in-progress",
+      "status": "done",
       "year": "2026",
-      "summary": "A small denoising diffusion model trained on MNIST digits. Training is still running.",
+      "summary": "DDPM and DDIM written from the equations, with a 1.43M-parameter U-Net trained on MNIST (linear and cosine schedules, one seed each). Fewer DDIM steps trade quality for speed: FID 38.6 at 100 steps, 40.5 at 50 and 77.7 at 10 (linear schedule). Samples are recognizable but clearly worse than real digits.",
       "links": {
-        "repo": "TODO"
+        "repo": "https://github.com/SarthakNarang123/tinydiffusion",
+        "report": "https://github.com/SarthakNarang123/tinydiffusion/blob/main/report/tinydiffusion-report.pdf",
+        "onepager": "https://github.com/SarthakNarang123/tinydiffusion/blob/main/onepager/tinydiffusion-onepager.pdf"
+      },
+      "highlight": {
+        "value": "27.8 vs 10.5",
+        "label": "FID@500, best model (cosine, DDPM 1000 steps) vs real digits. Computed on a small MNIST classifier's features, not Inception FID, so not comparable with published FID."
+      },
+      "report": {
+        "title": "tinydiffusion: A small diffusion model written from the equations",
+        "pages": "13"
       }
     }
   ]
