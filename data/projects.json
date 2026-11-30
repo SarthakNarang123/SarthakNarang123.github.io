@@ -515,8 +515,8 @@
         "wfdb"
       ],
       "highlight": {
-        "value": "0.948 → 0.514",
-        "label": "macro-F1, random beat split vs unseen patients"
+        "value": "99.76%",
+        "label": "QRS detection sensitivity (48 records, 109,494 beats)"
       },
       "problem": [
         "Many ECG papers report near-perfect arrhythmia accuracy by splitting beats at random, so the same patient's beats land in both training and test sets. A deployed model meets new patients.",
@@ -576,16 +576,16 @@
           "caption": "Macro-F1 over the four AAMI classes, so rare classes count as much as normal beats."
         }
       ],
-      "results_note": "Real MIT-BIH data. Brackets are bootstrap 95% confidence intervals on DS2.",
+      "results_note": "Real MIT-BIH data. The random-split row is not a regression: it shows how much a random beat split overstates accuracy when the same patients appear in training and test. Brackets are bootstrap 95% confidence intervals on DS2.",
       "results": [
         {
-          "what": "Pan-Tompkins detection, 48 records: Se / PPV",
+          "what": "Pan-Tompkins detection, 48 records, 109,494 reference beats: Se / PPV",
           "value": "99.76% / 98.68%",
           "data": "real",
           "source": "results/detection.json"
         },
         {
-          "what": "GBM macro-F1: random beat split vs unseen patients",
+          "what": "Evaluation lesson: GBM macro-F1 on a random beat split vs on unseen patients (same model)",
           "value": "0.948 vs 0.514",
           "data": "real",
           "source": "results/classification.json"
@@ -597,13 +597,13 @@
           "source": "results/phase2/phase2.json"
         },
         {
-          "what": "S-beat sensitivity, baseline → selected GBM",
+          "what": "Supraventricular (S) beat sensitivity on unseen patients, phase 1 → phase 2",
           "value": "11.5% → 31.7%",
           "data": "real",
           "source": "results/phase2/phase2.json"
         },
         {
-          "what": "Paired S-sensitivity gain; macro-F1 gain (not significant)",
+          "what": "Paired gain in S sensitivity; macro-F1 gain (not significant)",
           "value": "+0.201 [+0.03, +0.25]; +0.136 [−0.01, +0.17]",
           "data": "real",
           "source": "results/phase2/phase2.json"
